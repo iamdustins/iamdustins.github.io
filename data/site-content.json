@@ -1,0 +1,161 @@
+{
+  "profile": {
+    "name": "Dustin",
+    "handle": "@iamdustins",
+    "domain": "iamdustin.com",
+    "phone": "+1 (555) 019-2834",
+    "email": "dustin@iamdustin.com",
+    "github": "https://github.com/iamdustins",
+    "location": "Earth / Digital Ether",
+    "tagline": "Stoic Discipline. Master's Craft. Uncompromising Vision.",
+    "bio": "Creator, pianist, botanist, and builder. Rooted in classical pre-1920 philosophies, architectural aesthetics, and autonomous artificial intelligence.",
+    "hermesAgent": {
+      "name": "Hermes-01",
+      "status": "Online & Watching",
+      "lastSync": "2026-10-25T20:40:00Z",
+      "model": "Hermes Agentic Core",
+      "endpoint": "/api/hermes/update"
+    }
+  },
+  "portals": [
+    {
+      "id": "fwtt",
+      "title": "Fuck What They Told You",
+      "domain": "fuckwhattheytoldyou.com",
+      "tagline": "Unfiltered Philosophy & Counter-Culture Autonomy",
+      "description": "Dismantling borrowed beliefs. Reclaiming sovereignty of thought from the conveyor belt of modern orthodoxy.",
+      "url": "https://fuckwhattheytoldyou.com",
+      "badge": "Manifesto & Movement",
+      "accent": "var(--accent-crimson)",
+      "artSnippet": "Diogenes with lantern in daylight: 'I am looking for an honest human.'",
+      "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "plant-shop",
+      "title": "The Plant Shop",
+      "domain": "plants.iamdustin.com",
+      "tagline": "Architectural Flora & Rare Botanicals",
+      "description": "Cultivating exotic specimens, sculptural foliage, and grounded living systems. Biological mastery in deep glass terrariums.",
+      "url": "#plant-shop",
+      "badge": "Living Sanctuary",
+      "accent": "var(--accent-emerald)",
+      "artSnippet": "Ancient hothouse glass, rare Monsteras, and prehistoric ferns.",
+      "image": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "piano-studio",
+      "title": "The Brain Garden Piano Studio",
+      "domain": "piano.iamdustin.com",
+      "tagline": "Harmonic Mastery & Neural Technique",
+      "description": "Where pre-1920 classical piano pedagogy intersects with cognitive precision. Bach, Chopin, Rachmaninoff, touch, and acoustic depth.",
+      "url": "#piano-studio",
+      "badge": "Acoustic Atelier",
+      "accent": "var(--accent-gold)",
+      "artSnippet": "Steinway & Sons, hand-hammered felt, harmonic resonances.",
+      "image": "https://images.unsplash.com/photo-1520523839898-50712140a324?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "github",
+      "title": "Engineering & GitHub Labs",
+      "domain": "github.com/iamdustins",
+      "tagline": "Agentic AI & Resilient Systems",
+      "description": "Autonomous agents, Hermes system integrations, high-performance web craft, and algorithmic architectures.",
+      "url": "https://github.com/iamdustins",
+      "badge": "Code & Crucible",
+      "accent": "var(--accent-cyan)",
+      "artSnippet": "Hermes agents, autonomous loops, distributed workflows.",
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+  "stoicWisdom": [
+    {
+      "quote": "You have power over your mind — not outside events. Realize this, and you will find strength.",
+      "author": "Marcus Aurelius",
+      "source": "Meditations, Book VI",
+      "period": "c. 175 AD"
+    },
+    {
+      "quote": "We suffer more often in imagination than in reality.",
+      "author": "Lucius Annaeus Seneca",
+      "source": "Letters from a Stoic",
+      "period": "c. 65 AD"
+    },
+    {
+      "quote": "The main thing is to be moved, to love, to hope, to tremble, to live.",
+      "author": "Auguste Rodin",
+      "source": "Reflections on Art",
+      "period": "1911"
+    },
+    {
+      "quote": "No great artist ever sees things as they really are. If he did, he would cease to be an artist.",
+      "author": "Oscar Wilde",
+      "source": "The Decay of Lying",
+      "period": "1889"
+    },
+    {
+      "quote": "Waste no more time arguing about what a good man should be. Be one.",
+      "author": "Marcus Aurelius",
+      "source": "Meditations, Book X",
+      "period": "c. 175 AD"
+    }
+  ],
+  "music": {
+    "provider": "Suno / Studio Master",
+    "sunoProfile": "https://suno.com/@iamdustin",
+    "tracks": [
+      {
+        "id": "track-1",
+        "title": "Nocturne in Obsidian & Marble",
+        "artist": "The Brain Garden x Suno AI",
+        "duration": "3:42",
+        "type": "synth-piano",
+        "url": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=piano-moment-9835.mp3",
+        "tags": ["Classical", "Dark Glass", "Piano"]
+      },
+      {
+        "id": "track-2",
+        "title": "Stoic Chiaroscuro",
+        "artist": "Dustin Studio",
+        "duration": "2:55",
+        "type": "ambient",
+        "url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=reflected-light-14797.mp3",
+        "tags": ["Pre-1920", "Atmospheric", "Deep Mind"]
+      },
+      {
+        "id": "track-3",
+        "title": "Counterpoint of the Defiant",
+        "artist": "Fuck What They Told You",
+        "duration": "3:18",
+        "type": "polyphonic",
+        "url": "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f77c30.mp3?filename=ambient-piano-amp-strings-10711.mp3",
+        "tags": ["Organum", "Suno Stream", "Mastery"]
+      }
+    ]
+  },
+  "masterArt": [
+    {
+      "title": "Winged Victory of Samothrace",
+      "artist": "Hellenistic Sculpture",
+      "year": "c. 190 BC",
+      "location": "Musée du Louvre, Paris",
+      "description": "Triumph carved from Parian marble, enduring against wind, sea, and millennia.",
+      "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Bust of Marcus Aurelius",
+      "artist": "Roman Imperial Atelier",
+      "year": "c. 161–180 AD",
+      "location": "Capitoline Museums, Rome",
+      "description": "The philosopher emperor who bore the weight of the known world with inner serenity.",
+      "image": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "title": "Wanderer above the Sea of Fog",
+      "artist": "Caspar David Friedrich",
+      "year": "1818",
+      "location": "Hamburger Kunsthalle",
+      "description": "Contemplation of the infinite, isolation, and mastery over inner storms.",
+      "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=900&q=80"
+    }
+  ]
+}
