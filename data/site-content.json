@@ -1,204 +1,204 @@
 {
   "profile": {
-    "name": "Dustin",
+    "name": "dustin",
     "domain": "iamdustin.com",
     "phone": "+1 (555) 019-2834",
     "email": "dustin@iamdustin.com",
     "github": "https://github.com/iamdustins",
-    "moniker": "IAMDUSTIN",
-    "location": "Earth // Digital Ether",
-    "status": "In Sanctuary • Autonomous",
+    "moniker": "iamdustin",
+    "location": "earth // digital ether",
+    "status": "in sanctuary",
     "hermesAgent": {
-      "name": "Hermes-01",
-      "status": "Online & Watching",
-      "lastSync": "2026-10-25T21:45:00Z",
-      "model": "Hermes Agentic Core"
+      "name": "hermes-01",
+      "status": "online // watcher active",
+      "lastSync": "2026-10-25T22:18:00Z",
+      "model": "hermes agentic core"
     }
   },
   "applications": [
     {
       "id": "app-fwtt",
-      "title": "Fuck What They Told You",
-      "category": "Manifesto & Philosophy",
+      "title": "fuck what they told you",
+      "category": "manifesto & philosophy",
       "domain": "fuckwhattheytoldyou.com",
       "url": "https://fuckwhattheytoldyou.com",
       "year": "2026",
-      "status": "Live Portal",
-      "summary": "Radical mental sovereignty and unapologetic counter-culture philosophy."
+      "status": "live portal",
+      "summary": "radical mental sovereignty and unapologetic counter-culture philosophy."
     },
     {
       "id": "app-piano",
-      "title": "The Brain Garden Piano Studio",
-      "category": "Pedagogy & Concert Technique",
+      "title": "the brain garden piano studio",
+      "category": "pedagogy & technique",
       "domain": "piano.iamdustin.com",
       "url": "#piano-studio",
-      "year": "Active",
-      "status": "Atelier",
-      "summary": "Pre-1920 classical discipline, touch, counterpoint, and neural fluency."
+      "year": "active",
+      "status": "atelier",
+      "summary": "pre-1920 classical discipline, touch, counterpoint, and neural fluency."
     },
     {
       "id": "app-plants",
-      "title": "The Plant Shop",
-      "category": "Living Art & Cultivars",
+      "title": "the plant shop",
+      "category": "living art & cultivars",
       "domain": "plants.iamdustin.com",
       "url": "#plant-shop",
-      "year": "Active",
-      "status": "Sanctuary",
-      "summary": "Architectural flora, rare tropical cultivars, and living botanical sculptures."
+      "year": "active",
+      "status": "sanctuary",
+      "summary": "architectural flora, rare tropical cultivars, and living botanical sculptures."
     },
     {
       "id": "app-suno-prompter",
-      "title": "Suno Prompt Studio // AI Drip",
-      "category": "Generative Audio Engine",
+      "title": "suno prompt studio // ai drip",
+      "category": "generative audio",
       "domain": "suno.iamdustin.com",
       "url": "#suno-prompt-studio",
       "year": "2026",
-      "status": "Lab Tool",
-      "summary": "High-fidelity prompt generator and musical style matrix for Suno AI audio pipelines."
+      "status": "lab tool",
+      "summary": "high-fidelity prompt generator and musical style matrix for suno ai pipelines."
     },
     {
       "id": "app-github",
-      "title": "GitHub Engineering Core",
-      "category": "Code & Autonomous Agents",
+      "title": "github engineering core",
+      "category": "code & agents",
       "domain": "github.com/iamdustins",
       "url": "https://github.com/iamdustins",
       "year": "2026",
-      "status": "Active Repos",
-      "summary": "Hermes agents, autonomous system architectures, and algorithmic toolkits."
+      "status": "active repos",
+      "summary": "hermes agents, autonomous system architectures, and algorithmic toolkits."
     }
   ],
   "library": [
     {
       "id": "score-bach-wtc",
-      "title": "The Well-Tempered Clavier, Book I (BWV 846–869)",
-      "creator": "Johann Sebastian Bach",
+      "title": "the well-tempered clavier, book i (bwv 846–869)",
+      "creator": "johann sebastian bach",
       "category": "scores",
-      "tag": "Public Domain Sheet Music",
+      "tag": "sheet music",
       "year": "1722",
-      "format": "PDF / IMSLP",
+      "format": "pdf / imslp",
       "fileUrl": "https://imslp.org/wiki/Special:ImagefromIndex/01375",
-      "summary": "The monumental cornerstone of classical counterpoint and keyboard polyphony."
+      "summary": "monumental cornerstone of classical counterpoint and keyboard polyphony."
     },
     {
       "id": "score-chopin-nocturnes",
-      "title": "Nocturnes, Op. 9 (Nos. 1–3)",
-      "creator": "Frédéric Chopin",
+      "title": "nocturnes, op. 9 (nos. 1–3)",
+      "creator": "frédéric chopin",
       "category": "scores",
-      "tag": "Public Domain Sheet Music",
+      "tag": "sheet music",
       "year": "1832",
-      "format": "PDF / IMSLP",
+      "format": "pdf / imslp",
       "fileUrl": "https://imslp.org/wiki/Special:ImagefromIndex/00140",
-      "summary": "Intimate bel canto melodies married to subtle rubato and harmonic chiaroscuro."
+      "summary": "intimate bel canto melodies married to subtle rubato and harmonic chiaroscuro."
     },
     {
       "id": "score-beethoven-pathetique",
-      "title": "Piano Sonata No. 8 in C minor, Op. 13 ('Pathétique')",
-      "creator": "Ludwig van Beethoven",
+      "title": "piano sonata no. 8 in c minor, op. 13 ('pathétique')",
+      "creator": "ludwig van beethoven",
       "category": "scores",
-      "tag": "Public Domain Sheet Music",
+      "tag": "sheet music",
       "year": "1798",
-      "format": "PDF / IMSLP",
+      "format": "pdf / imslp",
       "fileUrl": "https://imslp.org/wiki/Special:ImagefromIndex/51765",
-      "summary": "Heroic tragic drama, explosive dynamics, and sublime lyrical cantabile."
+      "summary": "heroic tragic drama, explosive dynamics, and sublime lyrical cantabile."
     },
     {
       "id": "theory-circle-fifths",
-      "title": "Comprehensive Harmonic Circle & Modulations",
-      "creator": "The Brain Garden Pedagogy",
+      "title": "harmonic circle & voice-leading modulations",
+      "creator": "the brain garden",
       "category": "theory",
-      "tag": "Theory Worksheet",
-      "year": "Studio Edition",
-      "format": "PDF / Worksheet",
+      "tag": "worksheet",
+      "year": "studio edition",
+      "format": "pdf / worksheet",
       "fileUrl": "#theory-sheet-1",
-      "summary": "Direct pedagogical breakdown of enharmonic relationships and modal voice-leading."
+      "summary": "direct breakdown of enharmonic relationships and modal voice-leading."
     },
     {
       "id": "theory-counterpoint-primer",
-      "title": "Species Counterpoint & Voice-Leading Rules",
-      "creator": "The Brain Garden Pedagogy",
+      "title": "species counterpoint & voice-leading rules",
+      "creator": "the brain garden",
       "category": "theory",
-      "tag": "Theory Worksheet",
-      "year": "Studio Edition",
-      "format": "PDF / Worksheet",
+      "tag": "worksheet",
+      "year": "studio edition",
+      "format": "pdf / worksheet",
       "fileUrl": "#theory-sheet-2",
-      "summary": "Cantus firmus, contrary motion, and avoiding parallel fifths across 4 voices."
+      "summary": "cantus firmus, contrary motion, and avoiding parallel fifths across 4 voices."
     },
     {
       "id": "art-winged-victory",
-      "title": "Winged Victory of Samothrace (Nike)",
-      "creator": "Hellenistic Master",
+      "title": "winged victory of samothrace (nike)",
+      "creator": "hellenistic master",
       "category": "art",
-      "tag": "Classical Sculpture",
-      "year": "c. 190 BC",
-      "format": "High-Res Plate",
+      "tag": "sculpture",
+      "year": "c. 190 bc",
+      "format": "plate",
       "fileUrl": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80",
-      "summary": "Parian marble carved into aerodynamic wind and resolute triumph. Musée du Louvre."
+      "summary": "parian marble carved into aerodynamic wind and resolute triumph. louvre."
     },
     {
       "id": "art-marcus-bust",
-      "title": "Portrait Bust of Emperor Marcus Aurelius",
-      "creator": "Roman Imperial Atelier",
+      "title": "portrait bust of emperor marcus aurelius",
+      "creator": "roman imperial atelier",
       "category": "art",
-      "tag": "Classical Sculpture",
-      "year": "c. 175 AD",
-      "format": "High-Res Plate",
+      "tag": "sculpture",
+      "year": "c. 175 ad",
+      "format": "plate",
       "fileUrl": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1200&q=80",
-      "summary": "Philosopher in marble. Deep drill-work curl hair and tranquil stoic gaze."
+      "summary": "philosopher in marble. deep drill-work hair curls and tranquil stoic gaze."
     },
     {
       "id": "art-wanderer",
-      "title": "Wanderer above the Sea of Fog",
-      "creator": "Caspar David Friedrich",
+      "title": "wanderer above the sea of fog",
+      "creator": "caspar david friedrich",
       "category": "art",
-      "tag": "Pre-1920 Master Painting",
+      "tag": "master painting",
       "year": "1818",
-      "format": "High-Res Plate",
+      "format": "plate",
       "fileUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=80",
-      "summary": "Monumental romantic introspection amidst jagged precipices and rolling mist."
+      "summary": "monumental romantic introspection amidst jagged precipices and rolling mist."
     },
     {
       "id": "pdf-meditations",
-      "title": "Meditations (Τὰ εἰς ἑαυτόν)",
-      "creator": "Marcus Aurelius Antoninus",
+      "title": "meditations (τὰ εἰς ἑαυτόν)",
+      "creator": "marcus aurelius antoninus",
       "category": "manuscripts",
-      "tag": "Stoic Treatise",
-      "year": "c. 175 AD",
-      "format": "Public Domain PDF",
+      "tag": "stoic treatise",
+      "year": "c. 175 ad",
+      "format": "pdf",
       "fileUrl": "https://www.gutenberg.org/ebooks/2680.epub.images",
-      "summary": "Personal journal entries of an emperor cultivating inner citadel and duty."
+      "summary": "personal journal entries of an emperor cultivating inner citadel and duty."
     },
     {
       "id": "pdf-seneca-letters",
-      "title": "Epistulae Morales ad Lucilium (Moral Letters)",
-      "creator": "Lucius Annaeus Seneca",
+      "title": "moral letters to lucilius",
+      "creator": "lucius annaeus seneca",
       "category": "manuscripts",
-      "tag": "Stoic Treatise",
-      "year": "c. 65 AD",
-      "format": "Public Domain PDF",
+      "tag": "stoic treatise",
+      "year": "c. 65 ad",
+      "format": "pdf",
       "fileUrl": "https://www.gutenberg.org/ebooks/56075",
-      "summary": "Masterful correspondence on time, grief, simplicity, and mental sovereignty."
+      "summary": "masterful correspondence on time, grief, simplicity, and mental sovereignty."
     }
   ],
   "music": {
     "tracks": [
       {
         "id": "track-1",
-        "title": "Nocturne in Obsidian & Marble",
-        "artist": "The Brain Garden x Suno AI",
+        "title": "nocturne in obsidian",
+        "artist": "the brain garden x suno ai",
         "duration": "3:42",
         "url": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=piano-moment-9835.mp3"
       },
       {
         "id": "track-2",
-        "title": "Stoic Chiaroscuro",
-        "artist": "Dustin Studio",
+        "title": "stoic chiaroscuro",
+        "artist": "dustin studio",
         "duration": "2:55",
         "url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=reflected-light-14797.mp3"
       },
       {
         "id": "track-3",
-        "title": "Counterpoint of the Defiant",
-        "artist": "Fuck What They Told You",
+        "title": "counterpoint of the defiant",
+        "artist": "fuck what they told you",
         "duration": "3:18",
         "url": "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f77c30.mp3?filename=ambient-piano-amp-strings-10711.mp3"
       }
