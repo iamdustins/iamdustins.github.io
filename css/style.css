@@ -179,27 +179,79 @@ html, body {
   50% { opacity: 0.2; transform: scale(0.85); }
 }
 
-/* Central Quiet Monolith — Pure Lowercase Negative Space */
+/* Central Quiet Monolith — Debossed Identity Lockup */
 .monolith-center {
   padding: 12vh 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
+}
+
+.brand-monolith-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  cursor: pointer;
+  user-select: none;
+  padding: 1rem 0;
+  transition: all 0.4s var(--ease-editorial);
+  position: relative;
+}
+
+.brand-mark-svg {
+  width: clamp(70px, 9vw, 110px);
+  height: clamp(74px, 9.5vw, 116px);
+  color: #c8b9a6;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12));
+  transition: all 0.45s var(--ease-editorial);
+}
+
+.brand-monolith-wrap:hover .brand-mark-svg {
+  transform: translateY(-2px) scale(1.02);
+  color: #ffffff;
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.25)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+.brand-typography {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-text-main {
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: #d1c7bc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.brand-text-tld {
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2.8vw, 2.2rem);
+  font-weight: 300;
+  color: #7b7d87;
+  letter-spacing: -0.02em;
+  align-self: flex-end;
+  margin-top: -0.15em;
+  transition: color 0.4s ease;
+}
+
+.brand-monolith-wrap:hover .brand-text-main {
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.brand-monolith-wrap:hover .brand-text-tld {
+  color: #a8abb5;
 }
 
 .monolith-title {
-  font-family: var(--font-sans);
-  font-size: clamp(2.8rem, 7vw, 5.8rem);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-transform: lowercase;
-  color: var(--text-primary);
-  user-select: none;
-}
-
-.monolith-title .accent-dot {
-  color: var(--text-muted);
+  display: none;
 }
 
 /* Bottom Architectural Index Bar */
