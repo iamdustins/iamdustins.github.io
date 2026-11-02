@@ -14,90 +14,99 @@
   "ecosystem": [
     {
       "id": "fwtt",
-      "title": "FUCK WHAT THEY TOLD YOU",
-      "sub": "Sovereign Philosophy & Counter-Culture Manifesto",
+      "title": "fuckwhattheytoldyou.com",
+      "sub": "sovereign philosophy, mental autonomy & counter-culture manifesto",
       "url": "https://fuckwhattheytoldyou.com",
-      "tag": "SAMO© / STREET MANIFESTO",
-      "category": "philosophy",
-      "accent": "#ef4444"
+      "tag": "manifesto",
+      "category": "philosophy"
+    },
+    {
+      "id": "ai-drip",
+      "title": "ai drip // suno prompt studio",
+      "sub": "generative audio prompt engineering, style matrix & acoustic drip pipeline",
+      "url": "#ai-drip",
+      "tag": "audio engine",
+      "category": "sound"
+    },
+    {
+      "id": "pitch-axis",
+      "title": "pitch axis theory // modal crucible",
+      "sub": "advanced harmonic theory, modal interchange, voice-leading & pedal-point pedagogy",
+      "url": "#pitch-axis",
+      "tag": "pedagogy",
+      "category": "pedagogy"
     },
     {
       "id": "plant-shop",
-      "title": "THE PLANT SHOP // ETSY ATELIER",
-      "sub": "Curated Flora, Architectural Botanical Cultivars & Terrariums",
+      "title": "the plant shop // etsy atelier",
+      "sub": "architectural cultivars, rare tropical flora, moss & living terrariums",
       "url": "https://etsy.com",
-      "tag": "BOTANICAL SANCTUARY",
-      "category": "living art",
-      "accent": "#10b981"
+      "tag": "botanical sanctuary",
+      "category": "living art"
     },
     {
       "id": "piano-studio",
-      "title": "THE BRAIN GARDEN PIANO STUDIO",
-      "sub": "Classical Counterpoint, Neural Technique & Polyphony",
+      "title": "the brain garden piano studio",
+      "sub": "pre-1920 classical piano discipline, Bach, counterpoint & tactile touch",
       "url": "#piano-studio",
-      "tag": "ACOUSTIC ATELIER",
-      "category": "pedagogy",
-      "accent": "#f59e0b"
+      "tag": "acoustic atelier",
+      "category": "pedagogy"
     },
     {
       "id": "time-fold-static",
-      "title": "TIME FOLD STATIC",
-      "sub": "Suno AI Generative Music Pipelines & Sound Experiments",
+      "title": "time fold static",
+      "sub": "analog synthesis, ambient polyphony & Suno AI sound experiments",
       "url": "#time-fold-static",
-      "tag": "SUNO AUDIO PROJECT",
-      "category": "sound",
-      "accent": "#06b6d4"
+      "tag": "suno audio project",
+      "category": "sound"
     },
     {
       "id": "github-core",
-      "title": "GITHUB ENGINEERING CORE",
-      "sub": "Autonomous Agents, Hermes Systems & Algorithmic Toolkits",
+      "title": "github.com/iamdustins",
+      "sub": "autonomous agents, Hermes daemon workflows & algorithmic systems",
       "url": "https://github.com/iamdustins",
-      "tag": "OPEN SOURCE LABS",
-      "category": "engineering",
-      "accent": "#a855f7"
+      "tag": "open source",
+      "category": "code"
     },
     {
-      "id": "vercel-deployments",
-      "title": "VERCEL CLOUD WORKSPACE",
-      "sub": "Live Edge Deployments & Experimental Web Applications",
+      "id": "vercel-cloud",
+      "title": "vercel.com/iamdustins",
+      "sub": "edge application hosting, react builds & live digital crucibles",
       "url": "https://vercel.com/iamdustins",
-      "tag": "CLOUD INFRASTRUCTURE",
-      "category": "cloud",
-      "accent": "#ffffff"
+      "tag": "cloud edge",
+      "category": "cloud"
     },
     {
       "id": "linkedin-channel",
-      "title": "LINKEDIN NETWORK",
-      "sub": "Professional Engagements, System Collaborations & Advisory",
+      "title": "linkedin.com/in/iamdustins",
+      "sub": "collaborations, strategic partnerships & digital advisory",
       "url": "https://linkedin.com/in/iamdustins",
-      "tag": "DIRECT COMM",
-      "category": "network",
-      "accent": "#38bdf8"
+      "tag": "direct network",
+      "category": "network"
     }
   ],
   "music": {
-    "project": "TIME FOLD STATIC",
+    "project": "time fold static",
     "provider": "Suno AI x Dustin",
     "tracks": [
       {
         "id": "t1",
-        "title": "Time Fold Static // Movement I",
-        "artist": "Dustin x Time Fold Static",
+        "title": "nocturne in obsidian",
+        "artist": "the brain garden x suno ai",
         "duration": "3:42",
         "url": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=piano-moment-9835.mp3"
       },
       {
         "id": "t2",
-        "title": "Basquiat Crown & Chiaroscuro",
-        "artist": "Time Fold Static",
+        "title": "pitch axis & chalk chiaroscuro",
+        "artist": "time fold static",
         "duration": "2:55",
         "url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=reflected-light-14797.mp3"
       },
       {
         "id": "t3",
-        "title": "Counterpoint in Spray Enamel",
-        "artist": "The Brain Garden x Suno",
+        "title": "ai drip // counterpoint in spray enamel",
+        "artist": "dustin x suno",
         "duration": "3:18",
         "url": "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f77c30.mp3?filename=ambient-piano-amp-strings-10711.mp3"
       }

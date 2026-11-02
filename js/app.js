@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IAMDUSTIN.COM — TYPEWRITER ENGINE
+   IAMDUSTIN.COM — APPLICATION SCRIPT
    ========================================================================== */
 
 (function () {
@@ -10,9 +10,33 @@
   let isPlaying = false;
   let currentTrackIndex = 0;
 
-  // Live date formatting (typewriter style)
-  function initTypeDate() {
-    const el = document.getElementById('type-date');
+  // Flashlight Mouse Reflection
+  function initFlashlight() {
+    const glow = document.querySelector('.cursor-glow');
+    if (!glow) return;
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let curX = targetX;
+    let curY = targetY;
+
+    window.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    function update() {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      glow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(update);
+    }
+    update();
+  }
+
+  // Typewriter Live Date
+  function initLiveDate() {
+    const el = document.getElementById('live-date');
     if (!el) return;
     const now = new Date();
     const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -22,7 +46,7 @@
     el.textContent = `${mo} ${da}, ${yr}`;
   }
 
-  // Audio system
+  // Audio Machine (Time Fold Static)
   function initAudio() {
     if (!siteData || !siteData.music || !siteData.music.tracks.length) return;
     loadTrack(0);
@@ -65,7 +89,7 @@
       playAudio();
     });
 
-    // Load Suno stream
+    // Suno stream injection
     const form = document.getElementById('form-suno');
     if (form) {
       form.addEventListener('submit', (e) => {
@@ -74,7 +98,7 @@
         const url = input?.value.trim();
         if (url) {
           siteData.music.tracks.unshift({
-            title: "time fold static // live tape",
+            title: "time fold static // live stream",
             artist: "dustin studio",
             url: url
           });
@@ -116,6 +140,75 @@
     if (btn) btn.textContent = '[ play ]';
   }
 
+  // Interactive Modals for AI Drip, Pitch Axis & Piano Studio
+  function initModals() {
+    const modal = document.getElementById('info-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalClose = document.getElementById('modal-close');
+    const modalAction = document.getElementById('modal-action-btn');
+
+    function openModal(title, text) {
+      if (!modal) return;
+      modalTitle.textContent = title;
+      modalBody.innerHTML = text;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal?.classList.remove('open');
+    }
+
+    modalClose?.addEventListener('click', closeModal);
+    modalAction?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // AI Drip Trigger
+    document.getElementById('link-aidrip')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(
+        'ai drip // suno prompt studio',
+        `<p><strong>Acoustic drip pipelines & generative sound synthesis.</strong></p>
+         <p style="margin-top:0.75rem;">A precision prompt matrix designed for Suno AI audio pipelines, combining tactile pre-1920 polyphonic harmonics with modern synthetic saturation.</p>
+         <p style="margin-top:0.75rem;">Status: <span style="color:#10b981; font-weight:700;">active pipeline</span> // integrated with Time Fold Static below.</p>`
+      );
+    });
+
+    // Pitch Axis Theory Trigger
+    document.getElementById('link-pitchaxis')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(
+        'pitch axis theory // modal crucible',
+        `<p><strong>Harmonic theory & modal interchange pedagogy.</strong></p>
+         <p style="margin-top:0.75rem;">Pitch Axis theory establishes an unwavering tonal center (pedal-point axis) across which parallel modes shift (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian). Used by classical and modern harmonic architects to generate controlled dissonance and emotional weight.</p>
+         <p style="margin-top:0.75rem;">Curriculum materials archived at The Brain Garden Piano Studio.</p>`
+      );
+    });
+
+    // Piano Studio Trigger
+    document.getElementById('link-piano')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(
+        'the brain garden piano studio',
+        `<p><strong>Pre-1920 classical piano pedagogy & tactile touch.</strong></p>
+         <p style="margin-top:0.75rem;">Private atelier dedicated to Bach polyphony, Chopin cantabile rubato, and neural keyboard technique. Focus on physical weight transfer and acoustic depth.</p>
+         <p style="margin-top:0.75rem;">Direct enquiries via telephone or Zoho email below.</p>`
+      );
+    });
+
+    // Time Fold Static Trigger
+    document.getElementById('link-audio')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('audio-section')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
   // Copy helper
   function initCopy() {
     document.querySelectorAll('[data-copy]').forEach(btn => {
@@ -132,36 +225,19 @@
     });
   }
 
-  // Smooth scroll links
-  function initLinks() {
-    const linkAudio = document.getElementById('link-audio');
-    if (linkAudio) {
-      linkAudio.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.getElementById('audio-section')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    }
-    const linkPiano = document.getElementById('link-piano');
-    if (linkPiano) {
-      linkPiano.addEventListener('click', (e) => {
-        e.preventDefault();
-        alert('the brain garden piano studio: classical counterpoint, neural technique, private pedagogy.');
-      });
-    }
-  }
-
   // Bootloader
   document.addEventListener('DOMContentLoaded', async () => {
-    initTypeDate();
+    initFlashlight();
+    initLiveDate();
     initCopy();
-    initLinks();
+    initModals();
     try {
       const res = await fetch('data/site-content.json');
       if (res.ok) {
         siteData = await res.json();
       }
     } catch (e) {
-      console.warn('Fallback data');
+      console.warn('Fallback data loaded');
     }
     initAudio();
   });
