@@ -195,10 +195,22 @@
     document.getElementById('link-piano')?.addEventListener('click', (e) => {
       e.preventDefault();
       openModal(
-        'the brain garden piano studio',
+        'the brain garden piano studio // braingarden.iamdustin.com',
         `<p><strong>Pre-1920 classical piano pedagogy & tactile touch.</strong></p>
          <p style="margin-top:0.75rem;">Private atelier dedicated to Bach polyphony, Chopin cantabile rubato, and neural keyboard technique. Focus on physical weight transfer and acoustic depth.</p>
+         <p style="margin-top:0.75rem;">Subdomain configured: <span style="font-family:var(--font-typewriter); font-weight:700;">braingarden.iamdustin.com</span></p>
          <p style="margin-top:0.75rem;">Direct enquiries via telephone or Zoho email below.</p>`
+      );
+    });
+
+    // Magic Walnut Trigger
+    document.getElementById('link-magicwalnut')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(
+        'the magic walnut // magicwalnut.iamdustin.com',
+        `<p><strong>Woodcraft, organic botanical curiosities & natural sculptures.</strong></p>
+         <p style="margin-top:0.75rem;">Tactile physical craft, carved hardwood forms, rare specimens, and botanical explorations.</p>
+         <p style="margin-top:0.75rem;">Subdomain configured: <span style="font-family:var(--font-typewriter); font-weight:700;">magicwalnut.iamdustin.com</span></p>`
       );
     });
 

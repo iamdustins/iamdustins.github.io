@@ -15,14 +15,43 @@
     {
       "id": "fwtt",
       "title": "fuckwhattheytoldyou.com",
+      "subdomain": "fwtt.iamdustin.com",
       "sub": "sovereign philosophy, mental autonomy & counter-culture manifesto",
       "url": "https://fuckwhattheytoldyou.com",
       "tag": "manifesto",
       "category": "philosophy"
     },
     {
+      "id": "braingarden",
+      "title": "the brain garden piano studio",
+      "subdomain": "braingarden.iamdustin.com",
+      "sub": "pre-1920 classical piano discipline, Bach, counterpoint & tactile touch",
+      "url": "#piano-studio",
+      "tag": "piano studio",
+      "category": "pedagogy"
+    },
+    {
+      "id": "magicwalnut",
+      "title": "the magic walnut",
+      "subdomain": "magicwalnut.iamdustin.com",
+      "sub": "woodcraft, organic forms, botanical curiosities & natural sculptures",
+      "url": "#magic-walnut",
+      "tag": "botanical / craft",
+      "category": "living art"
+    },
+    {
+      "id": "plants",
+      "title": "the plant shop // etsy atelier",
+      "subdomain": "plants.iamdustin.com",
+      "sub": "architectural flora, rare tropical cultivars, moss & living terrariums",
+      "url": "https://etsy.com",
+      "tag": "etsy shop",
+      "category": "living art"
+    },
+    {
       "id": "ai-drip",
       "title": "ai drip // suno prompt studio",
+      "subdomain": "drip.iamdustin.com",
       "sub": "generative audio prompt engineering, style matrix & acoustic drip pipeline",
       "url": "#ai-drip",
       "tag": "audio engine",
@@ -31,38 +60,25 @@
     {
       "id": "pitch-axis",
       "title": "pitch axis theory // modal crucible",
+      "subdomain": "theory.iamdustin.com",
       "sub": "advanced harmonic theory, modal interchange, voice-leading & pedal-point pedagogy",
       "url": "#pitch-axis",
       "tag": "pedagogy",
       "category": "pedagogy"
     },
     {
-      "id": "plant-shop",
-      "title": "the plant shop // etsy atelier",
-      "sub": "architectural cultivars, rare tropical flora, moss & living terrariums",
-      "url": "https://etsy.com",
-      "tag": "botanical sanctuary",
-      "category": "living art"
-    },
-    {
-      "id": "piano-studio",
-      "title": "the brain garden piano studio",
-      "sub": "pre-1920 classical piano discipline, Bach, counterpoint & tactile touch",
-      "url": "#piano-studio",
-      "tag": "acoustic atelier",
-      "category": "pedagogy"
-    },
-    {
       "id": "time-fold-static",
       "title": "time fold static",
+      "subdomain": "static.iamdustin.com",
       "sub": "analog synthesis, ambient polyphony & Suno AI sound experiments",
       "url": "#time-fold-static",
-      "tag": "suno audio project",
+      "tag": "suno audio",
       "category": "sound"
     },
     {
       "id": "github-core",
       "title": "github.com/iamdustins",
+      "subdomain": "code.iamdustin.com",
       "sub": "autonomous agents, Hermes daemon workflows & algorithmic systems",
       "url": "https://github.com/iamdustins",
       "tag": "open source",
@@ -71,6 +87,7 @@
     {
       "id": "vercel-cloud",
       "title": "vercel.com/iamdustins",
+      "subdomain": "apps.iamdustin.com",
       "sub": "edge application hosting, react builds & live digital crucibles",
       "url": "https://vercel.com/iamdustins",
       "tag": "cloud edge",
@@ -79,9 +96,10 @@
     {
       "id": "linkedin-channel",
       "title": "linkedin.com/in/iamdustins",
+      "subdomain": "connect.iamdustin.com",
       "sub": "collaborations, strategic partnerships & digital advisory",
       "url": "https://linkedin.com/in/iamdustins",
-      "tag": "direct network",
+      "tag": "network",
       "category": "network"
     }
   ],
