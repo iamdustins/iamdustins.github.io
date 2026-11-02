@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IAMDUSTIN.COM — STREET ENGINE SCRIPT
+   IAMDUSTIN.COM — CORE MINIMAL SCRIPT
    ========================================================================== */
 
 (function () {
@@ -26,12 +26,31 @@
     });
 
     function update() {
-      curX += (targetX - curX) * 0.085;
-      curY += (targetY - curY) * 0.085;
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
       glow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
       requestAnimationFrame(update);
     }
     update();
+  }
+
+  // Live minimal clock
+  function initClock() {
+    const clockEl = document.getElementById('live-clock');
+    if (!clockEl) return;
+
+    function tick() {
+      const d = new Date();
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const da = String(d.getDate()).padStart(2, '0');
+      const hr = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      const se = String(d.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${yr}.${mo}.${da} // ${hr}:${mi}:${se}`;
+    }
+    tick();
+    setInterval(tick, 1000);
   }
 
   // Load site data
@@ -42,43 +61,41 @@
         siteData = await res.json();
       }
     } catch (e) {
-      console.warn('Fallback data');
+      console.warn('Using fallback data');
     }
     renderEcosystem();
     renderNetwork();
     initAudio();
   }
 
-  // Render main ecosystem (Etsy plant shop, FWTT, Piano Studio, Time Fold Static)
+  // Render ecosystem items (Etsy plant shop, Fuck What They Told You, Piano Studio)
   function renderEcosystem() {
     const container = document.getElementById('ecosystem-list');
     if (!container || !siteData || !siteData.ecosystem) return;
     container.innerHTML = '';
 
-    // Filter main ventures
-    const mainVentures = siteData.ecosystem.filter(item => 
+    const items = siteData.ecosystem.filter(item => 
       ['philosophy', 'living art', 'pedagogy', 'sound'].includes(item.category)
     );
 
-    mainVentures.forEach(item => {
+    items.forEach(item => {
       const row = document.createElement('a');
-      row.className = 'street-portal-row';
+      row.className = 'portal-entry';
       row.href = item.url;
       if (item.url.startsWith('http')) {
         row.target = '_blank';
         row.rel = 'noopener';
       }
-      row.style.borderLeftColor = item.accent;
 
       row.innerHTML = `
-        <div class="portal-left-info">
-          <div class="portal-title-text">
-            <span>${item.title}</span>
-            <span class="portal-tag-badge">${item.tag}</span>
+        <div class="entry-info">
+          <div class="entry-title">
+            <span>${item.title.toLowerCase()}</span>
+            <span class="entry-badge">${item.tag.toLowerCase()}</span>
           </div>
-          <span class="portal-desc-text">${item.sub}</span>
+          <span class="entry-desc">${item.sub.toLowerCase()}</span>
         </div>
-        <span class="portal-arrow-action">ENTER →</span>
+        <span class="entry-action">enter →</span>
       `;
       container.appendChild(row);
     });
@@ -90,33 +107,32 @@
     if (!container || !siteData || !siteData.ecosystem) return;
     container.innerHTML = '';
 
-    const networkItems = siteData.ecosystem.filter(item => 
+    const items = siteData.ecosystem.filter(item => 
       ['engineering', 'cloud', 'network'].includes(item.category)
     );
 
-    networkItems.forEach(item => {
+    items.forEach(item => {
       const row = document.createElement('a');
-      row.className = 'street-portal-row';
+      row.className = 'portal-entry';
       row.href = item.url;
       row.target = '_blank';
       row.rel = 'noopener';
-      row.style.borderLeftColor = item.accent;
 
       row.innerHTML = `
-        <div class="portal-left-info">
-          <div class="portal-title-text">
-            <span>${item.title}</span>
-            <span class="portal-tag-badge">${item.tag}</span>
+        <div class="entry-info">
+          <div class="entry-title">
+            <span>${item.title.toLowerCase()}</span>
+            <span class="entry-badge">${item.tag.toLowerCase()}</span>
           </div>
-          <span class="portal-desc-text">${item.sub}</span>
+          <span class="entry-desc">${item.sub.toLowerCase()}</span>
         </div>
-        <span class="portal-arrow-action">CONNECT →</span>
+        <span class="entry-action">connect →</span>
       `;
       container.appendChild(row);
     });
   }
 
-  // Time Fold Static Music Player
+  // Audio Player (Time Fold Static)
   function initAudio() {
     if (!siteData || !siteData.music || !siteData.music.tracks.length) return;
     loadTrack(0);
@@ -159,17 +175,17 @@
       playAudio();
     });
 
-    // Suno stream injection
-    const sunoForm = document.getElementById('form-suno-inject');
-    if (sunoForm) {
-      sunoForm.addEventListener('submit', (e) => {
+    // Suno stream injector
+    const form = document.getElementById('form-suno-inject');
+    if (form) {
+      form.addEventListener('submit', (e) => {
         e.preventDefault();
         const input = document.getElementById('suno-direct-url');
         const url = input?.value.trim();
         if (url) {
           siteData.music.tracks.unshift({
-            title: "Time Fold Static // Live Suno Stream",
-            artist: "Dustin AI Crucible",
+            title: "time fold static // live stream",
+            artist: "dustin studio",
             url: url
           });
           loadTrack(0);
@@ -184,8 +200,8 @@
     const t = siteData.music.tracks[idx];
     if (!t) return;
     currentTrackIndex = idx;
-    document.getElementById('track-name').textContent = t.title;
-    document.getElementById('track-sub').textContent = `${t.artist} // [ 0${idx + 1} / 0${siteData.music.tracks.length} ]`;
+    document.getElementById('track-name').textContent = t.title.toLowerCase();
+    document.getElementById('track-sub').textContent = `${t.artist.toLowerCase()} // [ 0${idx + 1} / 0${siteData.music.tracks.length} ]`;
     audioElement.src = t.url;
   }
 
@@ -197,26 +213,26 @@
     audioElement.play().then(() => {
       isPlaying = true;
       document.getElementById('btn-play-audio').innerHTML = `
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <rect x="6" y="4" width="4" height="16"></rect>
           <rect x="14" y="4" width="4" height="16"></rect>
         </svg>
       `;
-    }).catch(err => console.log('Audio playback interaction needed', err));
+    }).catch(err => console.log('Audio playback waiting for interaction', err));
   }
 
   function pauseAudio() {
     audioElement.pause();
     isPlaying = false;
     document.getElementById('btn-play-audio').innerHTML = `
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
       </svg>
     `;
   }
 
-  // Street Vault Drawer Setup
-  function initVaultDrawer() {
+  // Drawer
+  function initDrawer() {
     const drawer = document.getElementById('street-vault-drawer');
     const openBtns = document.querySelectorAll('[data-open-vault]');
     const closeBtn = document.getElementById('btn-close-vault');
@@ -247,21 +263,21 @@
     });
 
     // Tab buttons
-    document.querySelectorAll('.v-tab').forEach(b => {
+    document.querySelectorAll('.tab-item').forEach(b => {
       b.addEventListener('click', () => {
         switchTab(b.getAttribute('data-target'));
       });
     });
 
-    // Copy handlers
+    // Clipboard copies
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => {
         const type = btn.getAttribute('data-copy');
         const text = type === 'phone' ? '+1 (555) 019-2834' : 'dustin@iamdustin.com';
         navigator.clipboard.writeText(text).then(() => {
-          btn.textContent = 'COPIED!';
+          btn.textContent = 'copied';
           setTimeout(() => {
-            btn.textContent = type === 'phone' ? 'COPY NUMBER' : 'COPY EMAIL';
+            btn.textContent = type === 'phone' ? 'copy number' : 'copy email';
           }, 1800);
         });
       });
@@ -269,17 +285,18 @@
   }
 
   function switchTab(target) {
-    document.querySelectorAll('.v-tab').forEach(b => {
+    document.querySelectorAll('.tab-item').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-target') === target);
     });
-    document.querySelectorAll('.vault-view').forEach(v => {
+    document.querySelectorAll('.vault-pane').forEach(v => {
       v.classList.toggle('active', v.id === `v-${target}`);
     });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     initFlashlight();
-    initVaultDrawer();
+    initClock();
+    initDrawer();
     loadData();
   });
 })();
