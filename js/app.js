@@ -1,275 +1,255 @@
 /* ==========================================================================
-   IAMDUSTIN.COM — CORE MINIMALIST CONTROLLER
-   Ecosystem Matrix, Athenaeum PDF Library, Suno Audio & Ambient Canvas
+   IAMDUSTIN.COM — STREET ENGINE SCRIPT
    ========================================================================== */
 
 (function () {
   'use strict';
 
   let siteData = null;
-  let currentFilter = 'all';
-  let searchQuery = '';
   let audioElement = new Audio();
   let isPlaying = false;
   let currentTrackIndex = 0;
-  let audioContext = null;
-  let analyser = null;
-  let animFrameId = null;
 
-  // --- Ambient Canvas Particles (Starlight / Stone Motes) ---
-  function initAmbientCanvas() {
-    const canvas = document.getElementById('canvas-ambient');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const particles = [];
-    const count = 38;
-
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 1.4 + 0.4,
-        speedX: (Math.random() - 0.5) * 0.18,
-        speedY: (Math.random() - 0.5) * 0.18,
-        alpha: Math.random() * 0.45 + 0.1,
-        color: '#ffffff'
-      });
-    }
-
-    function render() {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach((p) => {
-        p.x += p.speedX;
-        p.y += p.speedY;
-
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.fill();
-      });
-      requestAnimationFrame(render);
-    }
-    render();
-  }
-
-  // --- Mouse Cursor Reflection Glow ---
-  function initCursorGlow() {
+  // --- Flashlight Mouse Reflection ---
+  function initFlashlight() {
     const glow = document.querySelector('.cursor-glow');
     if (!glow) return;
 
     let targetX = window.innerWidth / 2;
     let targetY = window.innerHeight / 2;
-    let currentX = targetX;
-    let currentY = targetY;
+    let curX = targetX;
+    let curY = targetY;
 
     window.addEventListener('mousemove', (e) => {
       targetX = e.clientX;
       targetY = e.clientY;
     });
 
-    function updateCursor() {
-      currentX += (targetX - currentX) * 0.085;
-      currentY += (targetY - currentY) * 0.085;
-      glow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
-      requestAnimationFrame(updateCursor);
+    function update() {
+      curX += (targetX - curX) * 0.085;
+      curY += (targetY - curY) * 0.085;
+      glow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(update);
     }
-    updateCursor();
+    update();
   }
 
-  // --- Live Architectural Clock ---
+  // --- Live Clock ---
   function initClock() {
     const clockEl = document.getElementById('live-clock');
     if (!clockEl) return;
 
     function tick() {
-      const now = new Date();
-      const yr = now.getFullYear();
-      const mo = String(now.getMonth() + 1).padStart(2, '0');
-      const da = String(now.getDate()).padStart(2, '0');
-      const hr = String(now.getHours()).padStart(2, '0');
-      const mi = String(now.getMinutes()).padStart(2, '0');
-      const se = String(now.getSeconds()).padStart(2, '0');
+      const d = new Date();
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const da = String(d.getDate()).padStart(2, '0');
+      const hr = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      const se = String(d.getSeconds()).padStart(2, '0');
       clockEl.textContent = `${yr}.${mo}.${da} // ${hr}:${mi}:${se}`;
     }
     tick();
     setInterval(tick, 1000);
   }
 
-  // --- Load Site Configuration & Content ---
+  // --- Load Data ---
   async function loadData() {
     try {
       const res = await fetch('data/site-content.json');
       if (res.ok) {
         siteData = await res.json();
-      } else {
-        throw new Error('Default fallback');
       }
     } catch (e) {
-      console.warn('Loading fallback dataset', e);
-      siteData = getFallbackData();
+      console.warn('Fallback data');
     }
-    renderApplications();
+    renderApps();
     renderLibrary();
-    initAudioEngine();
-    updateContactBinds();
+    initAudio();
   }
 
-  function getFallbackData() {
-    return {
-      profile: {
-        phone: "+1 (555) 019-2834",
-        email: "dustin@iamdustin.com",
-        github: "https://github.com/iamdustins"
-      },
-      applications: [],
-      library: [],
-      music: { tracks: [] }
-    };
-  }
-
-  // --- Render Applications Matrix ---
-  function renderApplications() {
-    const container = document.getElementById('apps-table-body');
-    if (!container || !siteData || !siteData.applications) return;
-    container.innerHTML = '';
+  // --- Render Ecosystem ---
+  function renderApps() {
+    const wrap = document.getElementById('apps-list-container');
+    if (!wrap || !siteData || !siteData.applications) return;
+    wrap.innerHTML = '';
 
     siteData.applications.forEach((app, idx) => {
       const row = document.createElement('a');
-      row.className = 'editorial-row';
+      row.className = 'street-item';
       row.href = app.url;
       if (app.url.startsWith('http')) {
         row.target = '_blank';
         row.rel = 'noopener';
-      } else {
-        row.addEventListener('click', (e) => {
-          e.preventDefault();
-          showToast(`Portal: ${app.title}`);
-        });
       }
 
       row.innerHTML = `
-        <span class="row-index">[ 0${idx + 1} ]</span>
-        <div class="row-main-title">
+        <span class="s-idx">[ 0${idx + 1} ]</span>
+        <div class="s-title">
           <span>${app.title}</span>
-          <span class="row-sub">${app.summary}</span>
+          <span class="s-sub">${app.summary}</span>
         </div>
-        <span class="row-category">${app.category}</span>
-        <span class="row-action">${app.status} →</span>
+        <span class="s-tag">${app.category}</span>
+        <span class="s-action">${app.status} →</span>
       `;
-      container.appendChild(row);
+      wrap.appendChild(row);
     });
   }
 
-  // --- Render The Athenaeum (PDF Library & Sheets) ---
+  // --- Render Scores & Prints Library ---
   function renderLibrary() {
-    const container = document.getElementById('library-table-body');
-    if (!container || !siteData || !siteData.library) return;
-    container.innerHTML = '';
+    const wrap = document.getElementById('library-list-container');
+    if (!wrap || !siteData || !siteData.library) return;
+    wrap.innerHTML = '';
 
-    const filtered = siteData.library.filter((item) => {
-      const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
-      const q = searchQuery.toLowerCase();
-      const matchesSearch = !q ||
-        item.title.toLowerCase().includes(q) ||
-        item.creator.toLowerCase().includes(q) ||
-        item.tag.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
+    const searchInput = document.getElementById('vault-search');
+    const q = (searchInput?.value || '').toLowerCase().trim();
+
+    const items = siteData.library.filter(item => {
+      return !q || item.title.toLowerCase().includes(q) || item.creator.toLowerCase().includes(q);
     });
 
-    if (filtered.length === 0) {
-      container.innerHTML = `
-        <div style="padding: 3rem 1rem; text-align: center; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem;">
-          NO ARCHIVED ENTRIES MATCH CRITERIA
-        </div>
-      `;
-      return;
-    }
-
-    filtered.forEach((item, idx) => {
+    items.forEach((item, idx) => {
       const row = document.createElement('div');
-      row.className = 'editorial-row';
+      row.className = 'street-item';
       row.style.cursor = 'pointer';
 
       row.innerHTML = `
-        <span class="row-index">[ ${String(idx + 1).padStart(2, '0')} ]</span>
-        <div class="row-main-title">
+        <span class="s-idx">[ ${String(idx + 1).padStart(2, '0')} ]</span>
+        <div class="s-title">
           <span>${item.title}</span>
-          <span class="row-sub">${item.creator} • ${item.year}</span>
+          <span class="s-sub">${item.creator} • ${item.year}</span>
         </div>
-        <span class="row-category">${item.tag}</span>
-        <span class="row-action">${item.format} →</span>
+        <span class="s-tag">${item.tag}</span>
+        <span class="s-action">${item.format} →</span>
       `;
 
-      row.addEventListener('click', () => openPreviewModal(item));
-      container.appendChild(row);
+      row.addEventListener('click', () => {
+        openDocModal(item);
+      });
+      wrap.appendChild(row);
     });
   }
 
-  // --- Preview Modal for Art / PDFs / Scores ---
-  function openPreviewModal(item) {
-    const modal = document.getElementById('modal-preview');
-    const titleEl = document.getElementById('preview-title');
-    const metaEl = document.getElementById('preview-meta');
-    const descEl = document.getElementById('preview-desc');
-    const actionEl = document.getElementById('preview-action-btn');
-    const imageContainer = document.getElementById('preview-media-container');
-
+  function openDocModal(item) {
+    const modal = document.getElementById('doc-modal');
+    const title = document.getElementById('doc-title');
+    const summary = document.getElementById('doc-summary');
+    const link = document.getElementById('doc-link');
     if (!modal) return;
 
-    if (titleEl) titleEl.textContent = item.title;
-    if (metaEl) metaEl.textContent = `${item.creator} // ${item.tag} // ${item.year}`;
-    if (descEl) descEl.textContent = item.summary;
-
-    if (imageContainer) {
-      if (item.category === 'art' && item.fileUrl.startsWith('http')) {
-        imageContainer.innerHTML = `
-          <img src="${item.fileUrl}" alt="${item.title}" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem; filter: grayscale(100%) contrast(120%);">
-        `;
-      } else {
-        imageContainer.innerHTML = '';
-      }
-    }
-
-    if (actionEl) {
-      if (item.fileUrl && item.fileUrl.startsWith('http')) {
-        actionEl.href = item.fileUrl;
-        actionEl.target = '_blank';
-        actionEl.rel = 'noopener';
-        actionEl.textContent = `Open ${item.format}`;
-      } else {
-        actionEl.href = '#';
-        actionEl.textContent = 'Archived in Studio';
-        actionEl.onclick = (e) => {
-          e.preventDefault();
-          showToast(`Accessing local vault: ${item.title}`);
-        };
-      }
-    }
-
-    modal.classList.add('open');
+    title.textContent = item.title;
+    summary.textContent = `${item.creator} (${item.year}) — ${item.summary}`;
+    link.href = item.fileUrl;
+    modal.style.display = 'flex';
   }
 
-  // --- Sanctum Drawer & Tabs ---
-  function initSanctumDrawer() {
-    const drawer = document.getElementById('sanctum-drawer');
-    const openBtns = document.querySelectorAll('[data-open-sanctum]');
-    const closeBtn = document.getElementById('btn-close-sanctum');
+  // --- Audio ---
+  function initAudio() {
+    if (!siteData || !siteData.music || !siteData.music.tracks.length) return;
+    loadTrack(0);
 
-    openBtns.forEach((btn) => {
+    const playBtn = document.getElementById('btn-play-pause');
+    const prevBtn = document.getElementById('btn-prev-track');
+    const nextBtn = document.getElementById('btn-next-track');
+
+    if (playBtn) playBtn.addEventListener('click', toggleAudio);
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const len = siteData.music.tracks.length;
+        currentTrackIndex = (currentTrackIndex - 1 + len) % len;
+        loadTrack(currentTrackIndex);
+        if (isPlaying) playAudio();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const len = siteData.music.tracks.length;
+        currentTrackIndex = (currentTrackIndex + 1) % len;
+        loadTrack(currentTrackIndex);
+        if (isPlaying) playAudio();
+      });
+    }
+
+    audioElement.addEventListener('timeupdate', () => {
+      const timeEl = document.getElementById('audio-time');
+      if (timeEl && audioElement.duration) {
+        const c = Math.floor(audioElement.currentTime);
+        const d = Math.floor(audioElement.duration);
+        timeEl.textContent = `${Math.floor(c/60)}:${String(c%60).padStart(2,'0')} / ${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`;
+      }
+    });
+
+    audioElement.addEventListener('ended', () => {
+      const len = siteData.music.tracks.length;
+      currentTrackIndex = (currentTrackIndex + 1) % len;
+      loadTrack(currentTrackIndex);
+      playAudio();
+    });
+
+    // Suno stream load
+    const sunoForm = document.getElementById('form-suno');
+    if (sunoForm) {
+      sunoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('suno-link');
+        const url = input?.value.trim();
+        if (url) {
+          siteData.music.tracks.unshift({
+            title: "suno stream // custom",
+            artist: "dustin studio",
+            url: url
+          });
+          loadTrack(0);
+          playAudio();
+          input.value = '';
+        }
+      });
+    }
+  }
+
+  function loadTrack(idx) {
+    const t = siteData.music.tracks[idx];
+    if (!t) return;
+    currentTrackIndex = idx;
+    document.getElementById('audio-title').textContent = t.title;
+    document.getElementById('audio-artist').textContent = t.artist;
+    audioElement.src = t.url;
+  }
+
+  function toggleAudio() {
+    isPlaying ? pauseAudio() : playAudio();
+  }
+
+  function playAudio() {
+    audioElement.play().then(() => {
+      isPlaying = true;
+      document.getElementById('btn-play-pause').innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      `;
+    }).catch(err => console.log('Audio playback interaction needed', err));
+  }
+
+  function pauseAudio() {
+    audioElement.pause();
+    isPlaying = false;
+    document.getElementById('btn-play-pause').innerHTML = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+    `;
+  }
+
+  // --- Drawer Interactions ---
+  function initDrawer() {
+    const drawer = document.getElementById('vault-drawer');
+    const openBtns = document.querySelectorAll('[data-open-vault]');
+    const closeBtn = document.getElementById('btn-close-vault');
+
+    openBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const tab = btn.getAttribute('data-tab') || 'apps';
@@ -286,302 +266,61 @@
 
     if (drawer) {
       drawer.addEventListener('click', (e) => {
-        if (e.target === drawer) {
-          drawer.classList.remove('active');
-        }
+        if (e.target === drawer) drawer.classList.remove('active');
       });
     }
 
-    // Escape key closes drawer
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         drawer?.classList.remove('active');
-        document.getElementById('modal-preview')?.classList.remove('open');
+        document.getElementById('doc-modal').style.display = 'none';
       }
     });
 
     // Tab buttons
-    document.querySelectorAll('.tab-btn').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-target');
-        switchTab(target);
+    document.querySelectorAll('.v-tab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        switchTab(b.getAttribute('data-target'));
       });
     });
 
-    // Library category filters
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
+    // Search filter
+    document.getElementById('vault-search')?.addEventListener('input', renderLibrary);
+
+    // Doc modal close
+    document.getElementById('doc-close')?.addEventListener('click', () => {
+      document.getElementById('doc-modal').style.display = 'none';
+    });
+
+    // Clipboard copies
+    document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter') || 'all';
-        renderLibrary();
-      });
-    });
-
-    // Search input
-    const searchInput = document.getElementById('library-search');
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value.trim();
-        renderLibrary();
-      });
-    }
-
-    // Modal preview close
-    document.getElementById('btn-close-preview')?.addEventListener('click', () => {
-      document.getElementById('modal-preview')?.classList.remove('open');
-    });
-  }
-
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-target') === tabId);
-    });
-    document.querySelectorAll('.tab-view').forEach((view) => {
-      view.classList.toggle('active', view.id === `view-${tabId}`);
-    });
-  }
-
-  // --- Minimalist Audio Engine & Suno Streamer ---
-  function initAudioEngine() {
-    if (!siteData || !siteData.music || !siteData.music.tracks.length) return;
-    loadTrack(0);
-
-    const playBtn = document.getElementById('btn-play-min');
-    if (playBtn) {
-      playBtn.addEventListener('click', toggleAudio);
-    }
-
-    const prevBtn = document.getElementById('btn-prev-min');
-    const nextBtn = document.getElementById('btn-next-min');
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        const len = siteData.music.tracks.length;
-        currentTrackIndex = (currentTrackIndex - 1 + len) % len;
-        loadTrack(currentTrackIndex);
-        if (isPlaying) playAudio();
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        const len = siteData.music.tracks.length;
-        currentTrackIndex = (currentTrackIndex + 1) % len;
-        loadTrack(currentTrackIndex);
-        if (isPlaying) playAudio();
-      });
-    }
-
-    audioElement.addEventListener('timeupdate', updateAudioProgress);
-    audioElement.addEventListener('ended', () => {
-      const len = siteData.music.tracks.length;
-      currentTrackIndex = (currentTrackIndex + 1) % len;
-      loadTrack(currentTrackIndex);
-      playAudio();
-    });
-
-    initWaveformBars();
-
-    // Suno Quick Link Loader
-    const sunoForm = document.getElementById('form-suno-quick');
-    if (sunoForm) {
-      sunoForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const urlInput = document.getElementById('suno-url-input');
-        const url = urlInput?.value.trim();
-        if (!url) return;
-
-        const track = {
-          title: "Suno AI Generation // Custom",
-          artist: "Dustin AI Pipeline",
-          duration: "3:00",
-          url: url
-        };
-        siteData.music.tracks.unshift(track);
-        loadTrack(0);
-        playAudio();
-        showToast("Suno stream loaded into player");
-        urlInput.value = '';
-      });
-    }
-  }
-
-  function loadTrack(index) {
-    const track = siteData.music.tracks[index];
-    if (!track) return;
-    currentTrackIndex = index;
-
-    const titleEl = document.getElementById('audio-title-min');
-    const subEl = document.getElementById('audio-sub-min');
-    if (titleEl) titleEl.textContent = track.title;
-    if (subEl) subEl.textContent = `${track.artist} // [ 0${index + 1} / 0${siteData.music.tracks.length} ]`;
-
-    audioElement.src = track.url;
-    audioElement.load();
-  }
-
-  function toggleAudio() {
-    if (isPlaying) {
-      pauseAudio();
-    } else {
-      playAudio();
-    }
-  }
-
-  function playAudio() {
-    setupWebAudioContext();
-    audioElement.play().then(() => {
-      isPlaying = true;
-      updatePlayBtnUI(true);
-      animateWaveform();
-    }).catch(err => {
-      console.log('Audio playback interaction needed:', err);
-    });
-  }
-
-  function pauseAudio() {
-    audioElement.pause();
-    isPlaying = false;
-    updatePlayBtnUI(false);
-    cancelAnimationFrame(animFrameId);
-  }
-
-  function updatePlayBtnUI(playing) {
-    const btn = document.getElementById('btn-play-min');
-    if (!btn) return;
-    btn.innerHTML = playing ? `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <rect x="6" y="4" width="4" height="16"></rect>
-        <rect x="14" y="4" width="4" height="16"></rect>
-      </svg>
-    ` : `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-      </svg>
-    `;
-  }
-
-  function initWaveformBars() {
-    const wrap = document.getElementById('wave-bars-min');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    for (let i = 0; i < 32; i++) {
-      const b = document.createElement('div');
-      b.className = 'w-bar';
-      wrap.appendChild(b);
-    }
-  }
-
-  function setupWebAudioContext() {
-    if (audioContext) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      audioContext = new AudioCtx();
-      analyser = audioContext.createAnalyser();
-      analyser.fftSize = 64;
-      const src = audioContext.createMediaElementSource(audioElement);
-      src.connect(analyser);
-      analyser.connect(audioContext.destination);
-    } catch (e) {
-      console.warn('Web Audio initialized in simulation mode:', e);
-    }
-  }
-
-  function animateWaveform() {
-    const bars = document.querySelectorAll('.w-bar');
-    if (!bars.length) return;
-
-    if (analyser) {
-      const arr = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(arr);
-      bars.forEach((bar, idx) => {
-        const val = arr[idx % arr.length] || 0;
-        const h = Math.max(4, (val / 255) * 34);
-        bar.style.height = `${h}px`;
-        bar.classList.toggle('active', val > 80);
-      });
-    } else {
-      const t = Date.now() * 0.006;
-      bars.forEach((bar, idx) => {
-        const wave = Math.sin(t + idx * 0.35) * 0.5 + 0.5;
-        bar.style.height = `${4 + wave * 28}px`;
-        bar.classList.toggle('active', wave > 0.5);
-      });
-    }
-
-    if (isPlaying) {
-      animFrameId = requestAnimationFrame(animateWaveform);
-    }
-  }
-
-  function updateAudioProgress() {
-    const timeEl = document.getElementById('audio-time-stamp');
-    if (!timeEl || !audioElement.duration) return;
-    const cur = formatTime(audioElement.currentTime);
-    const tot = formatTime(audioElement.duration);
-    timeEl.textContent = `${cur} / ${tot}`;
-  }
-
-  function formatTime(s) {
-    const m = Math.floor(s / 60) || 0;
-    const sec = Math.floor(s % 60) || 0;
-    return `${m}:${sec < 10 ? '0' : ''}${sec}`;
-  }
-
-  // --- Contact & Clipboard Binds ---
-  function updateContactBinds() {
-    const p = siteData?.profile;
-    if (!p) return;
-
-    const phoneEl = document.getElementById('bind-phone');
-    const emailEl = document.getElementById('bind-email');
-    const githubEl = document.getElementById('bind-github');
-
-    if (phoneEl) phoneEl.textContent = p.phone || '';
-    if (emailEl) emailEl.textContent = p.email || '';
-    if (githubEl) {
-      githubEl.textContent = 'iamdustins';
-      githubEl.href = p.github || '#';
-    }
-
-    document.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const type = btn.getAttribute('data-copy');
-        let text = '';
-        if (type === 'phone') text = p.phone;
-        if (type === 'email') text = p.email;
-        if (text) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast(`Copied ${text}`);
-          });
-        }
+        const t = btn.getAttribute('data-copy');
+        const val = t === 'phone' ? '+1 (555) 019-2834' : 'dustin@iamdustin.com';
+        navigator.clipboard.writeText(val).then(() => {
+          btn.textContent = 'copied!';
+          setTimeout(() => {
+            btn.textContent = t === 'phone' ? 'copy number' : 'copy email';
+          }, 1800);
+        });
       });
     });
   }
 
-  // --- Toast Notification ---
-  function showToast(msg) {
-    let t = document.getElementById('toast-min');
-    if (!t) {
-      t = document.createElement('div');
-      t.id = 'toast-min';
-      t.className = 'toast-minimal';
-      document.body.appendChild(t);
-    }
-    t.textContent = msg;
-    t.style.display = 'block';
-    setTimeout(() => {
-      t.style.display = 'none';
-    }, 2800);
+  function switchTab(target) {
+    document.querySelectorAll('.v-tab-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-target') === target);
+    });
+    document.querySelectorAll('.v-section').forEach(s => {
+      s.classList.toggle('active', s.id === `v-${target}`);
+    });
   }
 
   // --- Bootloader ---
   document.addEventListener('DOMContentLoaded', () => {
-    initAmbientCanvas();
-    initCursorGlow();
+    initFlashlight();
     initClock();
-    initSanctumDrawer();
+    initDrawer();
     loadData();
   });
 })();
