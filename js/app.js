@@ -10,7 +10,7 @@
   let isPlaying = false;
   let currentTrackIndex = 0;
 
-  // --- Flashlight Mouse Reflection ---
+  // Flashlight mouse reflection tracking
   function initFlashlight() {
     const glow = document.querySelector('.cursor-glow');
     if (!glow) return;
@@ -34,26 +34,7 @@
     update();
   }
 
-  // --- Live Clock ---
-  function initClock() {
-    const clockEl = document.getElementById('live-clock');
-    if (!clockEl) return;
-
-    function tick() {
-      const d = new Date();
-      const yr = d.getFullYear();
-      const mo = String(d.getMonth() + 1).padStart(2, '0');
-      const da = String(d.getDate()).padStart(2, '0');
-      const hr = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      const se = String(d.getSeconds()).padStart(2, '0');
-      clockEl.textContent = `${yr}.${mo}.${da} // ${hr}:${mi}:${se}`;
-    }
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  // --- Load Data ---
+  // Load site data
   async function loadData() {
     try {
       const res = await fetch('data/site-content.json');
@@ -63,95 +44,86 @@
     } catch (e) {
       console.warn('Fallback data');
     }
-    renderApps();
-    renderLibrary();
+    renderEcosystem();
+    renderNetwork();
     initAudio();
   }
 
-  // --- Render Ecosystem ---
-  function renderApps() {
-    const wrap = document.getElementById('apps-list-container');
-    if (!wrap || !siteData || !siteData.applications) return;
-    wrap.innerHTML = '';
+  // Render main ecosystem (Etsy plant shop, FWTT, Piano Studio, Time Fold Static)
+  function renderEcosystem() {
+    const container = document.getElementById('ecosystem-list');
+    if (!container || !siteData || !siteData.ecosystem) return;
+    container.innerHTML = '';
 
-    siteData.applications.forEach((app, idx) => {
+    // Filter main ventures
+    const mainVentures = siteData.ecosystem.filter(item => 
+      ['philosophy', 'living art', 'pedagogy', 'sound'].includes(item.category)
+    );
+
+    mainVentures.forEach(item => {
       const row = document.createElement('a');
-      row.className = 'street-item';
-      row.href = app.url;
-      if (app.url.startsWith('http')) {
+      row.className = 'street-portal-row';
+      row.href = item.url;
+      if (item.url.startsWith('http')) {
         row.target = '_blank';
         row.rel = 'noopener';
       }
+      row.style.borderLeftColor = item.accent;
 
       row.innerHTML = `
-        <span class="s-idx">[ 0${idx + 1} ]</span>
-        <div class="s-title">
-          <span>${app.title}</span>
-          <span class="s-sub">${app.summary}</span>
+        <div class="portal-left-info">
+          <div class="portal-title-text">
+            <span>${item.title}</span>
+            <span class="portal-tag-badge">${item.tag}</span>
+          </div>
+          <span class="portal-desc-text">${item.sub}</span>
         </div>
-        <span class="s-tag">${app.category}</span>
-        <span class="s-action">${app.status} →</span>
+        <span class="portal-arrow-action">ENTER →</span>
       `;
-      wrap.appendChild(row);
+      container.appendChild(row);
     });
   }
 
-  // --- Render Scores & Prints Library ---
-  function renderLibrary() {
-    const wrap = document.getElementById('library-list-container');
-    if (!wrap || !siteData || !siteData.library) return;
-    wrap.innerHTML = '';
+  // Render Network (GitHub, Vercel, LinkedIn)
+  function renderNetwork() {
+    const container = document.getElementById('network-list');
+    if (!container || !siteData || !siteData.ecosystem) return;
+    container.innerHTML = '';
 
-    const searchInput = document.getElementById('vault-search');
-    const q = (searchInput?.value || '').toLowerCase().trim();
+    const networkItems = siteData.ecosystem.filter(item => 
+      ['engineering', 'cloud', 'network'].includes(item.category)
+    );
 
-    const items = siteData.library.filter(item => {
-      return !q || item.title.toLowerCase().includes(q) || item.creator.toLowerCase().includes(q);
-    });
-
-    items.forEach((item, idx) => {
-      const row = document.createElement('div');
-      row.className = 'street-item';
-      row.style.cursor = 'pointer';
+    networkItems.forEach(item => {
+      const row = document.createElement('a');
+      row.className = 'street-portal-row';
+      row.href = item.url;
+      row.target = '_blank';
+      row.rel = 'noopener';
+      row.style.borderLeftColor = item.accent;
 
       row.innerHTML = `
-        <span class="s-idx">[ ${String(idx + 1).padStart(2, '0')} ]</span>
-        <div class="s-title">
-          <span>${item.title}</span>
-          <span class="s-sub">${item.creator} • ${item.year}</span>
+        <div class="portal-left-info">
+          <div class="portal-title-text">
+            <span>${item.title}</span>
+            <span class="portal-tag-badge">${item.tag}</span>
+          </div>
+          <span class="portal-desc-text">${item.sub}</span>
         </div>
-        <span class="s-tag">${item.tag}</span>
-        <span class="s-action">${item.format} →</span>
+        <span class="portal-arrow-action">CONNECT →</span>
       `;
-
-      row.addEventListener('click', () => {
-        openDocModal(item);
-      });
-      wrap.appendChild(row);
+      container.appendChild(row);
     });
   }
 
-  function openDocModal(item) {
-    const modal = document.getElementById('doc-modal');
-    const title = document.getElementById('doc-title');
-    const summary = document.getElementById('doc-summary');
-    const link = document.getElementById('doc-link');
-    if (!modal) return;
-
-    title.textContent = item.title;
-    summary.textContent = `${item.creator} (${item.year}) — ${item.summary}`;
-    link.href = item.fileUrl;
-    modal.style.display = 'flex';
-  }
-
-  // --- Audio ---
+  // Time Fold Static Music Player
   function initAudio() {
     if (!siteData || !siteData.music || !siteData.music.tracks.length) return;
     loadTrack(0);
 
-    const playBtn = document.getElementById('btn-play-pause');
-    const prevBtn = document.getElementById('btn-prev-track');
-    const nextBtn = document.getElementById('btn-next-track');
+    const playBtn = document.getElementById('btn-play-audio');
+    const prevBtn = document.getElementById('btn-prev-audio');
+    const nextBtn = document.getElementById('btn-next-audio');
 
     if (playBtn) playBtn.addEventListener('click', toggleAudio);
     if (prevBtn) {
@@ -172,7 +144,7 @@
     }
 
     audioElement.addEventListener('timeupdate', () => {
-      const timeEl = document.getElementById('audio-time');
+      const timeEl = document.getElementById('track-time');
       if (timeEl && audioElement.duration) {
         const c = Math.floor(audioElement.currentTime);
         const d = Math.floor(audioElement.duration);
@@ -187,17 +159,17 @@
       playAudio();
     });
 
-    // Suno stream load
-    const sunoForm = document.getElementById('form-suno');
+    // Suno stream injection
+    const sunoForm = document.getElementById('form-suno-inject');
     if (sunoForm) {
       sunoForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const input = document.getElementById('suno-link');
+        const input = document.getElementById('suno-direct-url');
         const url = input?.value.trim();
         if (url) {
           siteData.music.tracks.unshift({
-            title: "suno stream // custom",
-            artist: "dustin studio",
+            title: "Time Fold Static // Live Suno Stream",
+            artist: "Dustin AI Crucible",
             url: url
           });
           loadTrack(0);
@@ -212,8 +184,8 @@
     const t = siteData.music.tracks[idx];
     if (!t) return;
     currentTrackIndex = idx;
-    document.getElementById('audio-title').textContent = t.title;
-    document.getElementById('audio-artist').textContent = t.artist;
+    document.getElementById('track-name').textContent = t.title;
+    document.getElementById('track-sub').textContent = `${t.artist} // [ 0${idx + 1} / 0${siteData.music.tracks.length} ]`;
     audioElement.src = t.url;
   }
 
@@ -224,8 +196,8 @@
   function playAudio() {
     audioElement.play().then(() => {
       isPlaying = true;
-      document.getElementById('btn-play-pause').innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      document.getElementById('btn-play-audio').innerHTML = `
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
           <rect x="6" y="4" width="4" height="16"></rect>
           <rect x="14" y="4" width="4" height="16"></rect>
         </svg>
@@ -236,23 +208,23 @@
   function pauseAudio() {
     audioElement.pause();
     isPlaying = false;
-    document.getElementById('btn-play-pause').innerHTML = `
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    document.getElementById('btn-play-audio').innerHTML = `
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <polygon points="5 3 19 12 5 21 5 3"></polygon>
       </svg>
     `;
   }
 
-  // --- Drawer Interactions ---
-  function initDrawer() {
-    const drawer = document.getElementById('vault-drawer');
+  // Street Vault Drawer Setup
+  function initVaultDrawer() {
+    const drawer = document.getElementById('street-vault-drawer');
     const openBtns = document.querySelectorAll('[data-open-vault]');
     const closeBtn = document.getElementById('btn-close-vault');
 
     openBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const tab = btn.getAttribute('data-tab') || 'apps';
+        const tab = btn.getAttribute('data-tab') || 'ecosystem';
         switchTab(tab);
         drawer?.classList.add('active');
       });
@@ -271,36 +243,25 @@
     }
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        drawer?.classList.remove('active');
-        document.getElementById('doc-modal').style.display = 'none';
-      }
+      if (e.key === 'Escape') drawer?.classList.remove('active');
     });
 
     // Tab buttons
-    document.querySelectorAll('.v-tab-btn').forEach(b => {
+    document.querySelectorAll('.v-tab').forEach(b => {
       b.addEventListener('click', () => {
         switchTab(b.getAttribute('data-target'));
       });
     });
 
-    // Search filter
-    document.getElementById('vault-search')?.addEventListener('input', renderLibrary);
-
-    // Doc modal close
-    document.getElementById('doc-close')?.addEventListener('click', () => {
-      document.getElementById('doc-modal').style.display = 'none';
-    });
-
-    // Clipboard copies
+    // Copy handlers
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const t = btn.getAttribute('data-copy');
-        const val = t === 'phone' ? '+1 (555) 019-2834' : 'dustin@iamdustin.com';
-        navigator.clipboard.writeText(val).then(() => {
-          btn.textContent = 'copied!';
+        const type = btn.getAttribute('data-copy');
+        const text = type === 'phone' ? '+1 (555) 019-2834' : 'dustin@iamdustin.com';
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'COPIED!';
           setTimeout(() => {
-            btn.textContent = t === 'phone' ? 'copy number' : 'copy email';
+            btn.textContent = type === 'phone' ? 'COPY NUMBER' : 'COPY EMAIL';
           }, 1800);
         });
       });
@@ -308,19 +269,17 @@
   }
 
   function switchTab(target) {
-    document.querySelectorAll('.v-tab-btn').forEach(b => {
+    document.querySelectorAll('.v-tab').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-target') === target);
     });
-    document.querySelectorAll('.v-section').forEach(s => {
-      s.classList.toggle('active', s.id === `v-${target}`);
+    document.querySelectorAll('.vault-view').forEach(v => {
+      v.classList.toggle('active', v.id === `v-${target}`);
     });
   }
 
-  // --- Bootloader ---
   document.addEventListener('DOMContentLoaded', () => {
     initFlashlight();
-    initClock();
-    initDrawer();
+    initVaultDrawer();
     loadData();
   });
 })();

@@ -1,18 +1,21 @@
 /* ==========================================================================
-   IAMDUSTIN.COM — RAW STREET / BANKSY GUERRILLA MINIMALISM
-   Anti-design, raw concrete wall, stencil spray, no corporate fluff
+   IAMDUSTIN.COM — BANKSY x BASQUIAT STREET FUSION
+   Raw concrete, street stencils, oil stick scrawls, 3-point crowns, SAMO©
    ========================================================================== */
 
 :root {
-  --bg-wall: #0e0f12;
-  --text-stencil: #f0f0f2;
-  --text-dim: #717582;
-  --text-dark: #3a3d46;
-  --border-street: rgba(255, 255, 255, 0.12);
-  --border-focus: rgba(255, 255, 255, 0.45);
+  --street-wall: #0c0d10;
+  --chalk-white: #f5f4ef;
+  --spray-yellow: #facc15;
+  --spray-red: #ef4444;
+  --spray-cyan: #06b6d4;
+  --paint-drip: #d97706;
+  --raw-dim: #717684;
+  --raw-border: rgba(255, 255, 255, 0.14);
 
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-street: 'Impact', 'Arial Black', sans-serif;
 }
 
 *, *::before, *::after {
@@ -24,150 +27,190 @@
 html, body {
   width: 100%;
   height: 100%;
-  background-color: var(--bg-wall);
+  background-color: var(--street-wall);
   background-image: 
-    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.2) 0%, rgba(5, 5, 8, 0.92) 100%),
+    radial-gradient(circle at 50% 40%, rgba(12, 13, 16, 0.45) 0%, rgba(4, 5, 7, 0.96) 100%),
     url("../assets/street-wall.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  color: var(--text-stencil);
+  color: var(--chalk-white);
   font-family: var(--font-mono);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle flashlight spot tracking mouse */
+/* Flashlight Spotlight Tracking Pointer */
 .cursor-glow {
   position: fixed;
-  width: 550px;
-  height: 550px;
+  width: 600px;
+  height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 65%);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 2;
   will-change: transform;
 }
 
-/* Page Frame */
-.street-frame {
+/* Master Street Layout */
+.street-canvas {
   position: relative;
   z-index: 10;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 2.5rem 3.5rem;
-  max-width: 1400px;
+  padding: 2.2rem 3.5rem;
+  max-width: 1450px;
   margin: 0 auto;
 }
 
-/* Top Raw Bar */
-.street-top-bar {
+/* Top Street Bar */
+.street-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-street);
-  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--chalk-white);
+  padding-bottom: 1rem;
 }
 
-.brand-raw {
-  color: var(--text-stencil);
+.brand-tag {
+  font-family: var(--font-street);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--chalk-white);
   text-decoration: none;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
-.raw-dot {
-  width: 6px;
-  height: 6px;
-  background: #ffffff;
-  display: inline-block;
+.brand-crown-icon {
+  width: 22px;
+  height: 18px;
+  fill: var(--spray-yellow);
 }
 
-.top-bar-meta {
+.header-tools {
   display: flex;
   align-items: center;
   gap: 2rem;
   font-size: 0.78rem;
-  color: var(--text-dim);
+  color: var(--raw-dim);
 }
 
-.btn-open-vault {
-  background: transparent;
-  border: 1px solid var(--border-street);
-  color: var(--text-stencil);
+.samo-tag {
+  color: var(--spray-yellow);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.btn-open-wall {
+  background: var(--chalk-white);
+  color: #000000;
+  border: 2px solid var(--chalk-white);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 0.4rem 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 1.25rem;
   cursor: pointer;
+  text-transform: uppercase;
   transition: all 0.2s ease;
 }
 
-.btn-open-vault:hover {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+.btn-open-wall:hover {
+  background: transparent;
+  color: var(--chalk-white);
 }
 
-/* Center Wall — Stencil Splatter */
-.street-wall-center {
-  padding: 10vh 0;
+/* Center Wall — Banksy Spray Stencil + Basquiat Crown Crowned */
+.wall-hero-center {
+  padding: 8vh 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  position: relative;
 }
 
-.stencil-clickable {
+/* Crown Floating Over Logo */
+.basquiat-crown {
+  width: 72px;
+  height: 52px;
+  margin-bottom: -15px;
+  margin-left: 10px;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.4));
+  animation: crown-float 4s ease-in-out infinite alternate;
+}
+
+@keyframes crown-float {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-6px) rotate(-1deg); }
+}
+
+.stencil-art-wrap {
   cursor: pointer;
   user-select: none;
   display: inline-block;
-  transition: transform 0.25s ease;
+  position: relative;
 }
 
-.stencil-art {
-  max-width: clamp(320px, 55vw, 620px);
+.stencil-hires-img {
+  max-width: clamp(340px, 60vw, 680px);
   height: auto;
   display: block;
   mix-blend-mode: screen;
-  opacity: 0.95;
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4))
-          drop-shadow(0 6px 18px rgba(0, 0, 0, 0.95));
+  opacity: 0.96;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5))
+          drop-shadow(0 8px 24px rgba(0, 0, 0, 0.95));
   transition: all 0.3s ease;
 }
 
-.stencil-clickable:hover .stencil-art {
-  opacity: 1;
-  transform: scale(1.015);
-  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.35))
-          drop-shadow(0 8px 24px rgba(0, 0, 0, 0.98));
+.stencil-art-wrap:hover .stencil-hires-img {
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.35))
+          drop-shadow(0 10px 30px rgba(0, 0, 0, 0.98));
 }
 
-.stencil-disclaimer {
-  font-size: 0.75rem;
-  color: var(--text-dim);
+/* Basquiat Scrawl Text Beside/Below Stencil */
+.basquiat-scrawl {
   margin-top: 1.5rem;
-  letter-spacing: 0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--chalk-white);
 }
 
-/* Bottom Strip */
-.street-bottom-bar {
-  border-top: 1px solid var(--border-street);
+.scrawl-item {
+  position: relative;
+  text-decoration: line-through;
+  text-decoration-color: var(--spray-red);
+  text-decoration-thickness: 3px;
+  color: var(--raw-dim);
+}
+
+.scrawl-real {
+  font-weight: 700;
+  color: var(--chalk-white);
+  border: 1px dashed var(--chalk-white);
+  padding: 0.2rem 0.6rem;
+}
+
+/* Bottom Navigation Bar */
+.street-footer-bar {
+  border-top: 2px solid var(--chalk-white);
   padding-top: 1.5rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
 }
 
-.street-trigger {
+.footer-hub-btn {
   background: transparent;
   border: none;
-  color: var(--text-stencil);
+  color: var(--chalk-white);
   font-family: var(--font-mono);
   font-size: 0.82rem;
   text-align: left;
@@ -175,38 +218,30 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.5rem 0;
+  padding: 0.4rem 0;
   transition: all 0.2s ease;
 }
 
-.street-trigger span:first-child {
-  color: var(--text-dim);
+.hub-num {
+  color: var(--spray-yellow);
+  font-weight: 700;
   margin-right: 0.6rem;
 }
 
-.street-trigger:hover {
-  color: #ffffff;
-  padding-left: 6px;
-}
-
-.street-trigger:hover .arrow-icon {
+.footer-hub-btn:hover {
+  color: var(--spray-yellow);
   transform: translateX(4px);
 }
 
-.arrow-icon {
-  color: var(--text-dim);
-  transition: transform 0.2s ease;
-}
-
 /* ==========================================================================
-   DRAWER / VAULT VIEW
+   THE STREET VAULT DRAWER
    ========================================================================== */
 
-.vault-drawer {
+.street-vault-drawer {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(8, 9, 12, 0.88);
+  background: rgba(6, 7, 10, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   opacity: 0;
@@ -216,17 +251,17 @@ html, body {
   justify-content: flex-end;
 }
 
-.vault-drawer.active {
+.street-vault-drawer.active {
   opacity: 1;
   pointer-events: auto;
 }
 
-.vault-panel {
+.street-vault-panel {
   width: 100%;
-  max-width: 920px;
+  max-width: 960px;
   height: 100%;
-  background: #0f1014;
-  border-left: 1px solid var(--border-street);
+  background: #0d0e12;
+  border-left: 2px solid var(--chalk-white);
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
@@ -234,267 +269,293 @@ html, body {
   overflow: hidden;
 }
 
-.vault-drawer.active .vault-panel {
+.street-vault-drawer.active .street-vault-panel {
   transform: translateX(0);
 }
 
-.vault-header-bar {
+/* Drawer Header */
+.vault-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 2rem;
-  border-bottom: 1px solid var(--border-street);
-  background: #090a0d;
+  padding: 1.25rem 2.25rem;
+  border-bottom: 2px solid var(--chalk-white);
+  background: #08090c;
 }
 
-.vault-tabs {
+.vault-tab-group {
   display: flex;
   gap: 1.5rem;
 }
 
-.v-tab-btn {
+.v-tab {
   background: transparent;
   border: none;
-  color: var(--text-dim);
+  color: var(--raw-dim);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
-  padding: 0.4rem 0;
+  padding: 0.35rem 0;
   position: relative;
   transition: color 0.2s ease;
 }
 
-.v-tab-btn:hover, .v-tab-btn.active {
-  color: #fff;
+.v-tab:hover, .v-tab.active {
+  color: var(--chalk-white);
 }
 
-.v-tab-btn.active::after {
+.v-tab.active::after {
   content: '';
   position: absolute;
   bottom: -1.25rem;
   left: 0;
   width: 100%;
-  height: 2px;
-  background: #fff;
+  height: 3px;
+  background: var(--spray-yellow);
 }
 
-.btn-close-vault {
-  background: transparent;
-  border: 1px solid var(--border-street);
-  color: var(--text-stencil);
+.btn-close-wall {
+  background: var(--chalk-white);
+  color: #000;
+  border: none;
+  font-weight: 700;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 1rem;
   width: 32px;
   height: 32px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-close-vault:hover {
-  background: #ffffff;
-  color: #000000;
-}
-
-.vault-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 2.25rem;
-}
-
-.v-section {
-  display: none;
-}
-
-.v-section.active {
-  display: block;
-}
-
-.v-title-wrap {
-  border-bottom: 1px solid var(--border-street);
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.75rem;
-}
-
-.v-sublabel {
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  margin-bottom: 0.4rem;
-}
-
-.v-heading {
-  font-size: 1.6rem;
-  font-weight: 400;
-  color: #fff;
-}
-
-/* Table format */
-.street-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.street-item {
-  display: grid;
-  grid-template-columns: 60px 1.4fr 1fr 120px;
-  align-items: center;
-  padding: 1.15rem 0.75rem;
-  border-bottom: 1px solid var(--border-street);
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.2s ease;
-}
-
-.street-item:hover {
-  background: rgba(255, 255, 255, 0.03);
-  padding-left: 1.1rem;
-}
-
-.s-idx {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-}
-
-.s-title {
-  font-size: 0.92rem;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.s-sub {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-}
-
-.s-tag {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-}
-
-.s-action {
-  font-size: 0.75rem;
-  text-align: right;
-  color: var(--text-dim);
-}
-
-.street-item:hover .s-action {
-  color: #fff;
-}
-
-/* Audio Player */
-.audio-card-street {
-  background: #090a0d;
-  border: 1px solid var(--border-street);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.audio-meta-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border-street);
-  padding-bottom: 0.75rem;
-}
-
-.audio-name {
-  font-size: 1.15rem;
-  color: #fff;
-}
-
-.audio-artist {
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  margin-top: 0.2rem;
-}
-
-.audio-controls {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
-
-.btn-street-play {
-  background: #ffffff;
-  color: #000000;
-  border: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.btn-ghost-street {
-  background: transparent;
-  border: 1px solid var(--border-street);
+.btn-close-wall:hover {
+  background: var(--spray-red);
   color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.45rem 0.85rem;
-  cursor: pointer;
+}
+
+/* Drawer Content */
+.vault-content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2.5rem;
+}
+
+.vault-view {
+  display: none;
+}
+
+.vault-view.active {
+  display: block;
+}
+
+.vault-heading-box {
+  border-bottom: 1px solid var(--raw-border);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.vault-heading {
+  font-family: var(--font-street);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+/* Ecosystem Street Cards / Rows */
+.ecosystem-street-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.street-portal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--raw-border);
   text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease;
+  border-left: 4px solid var(--chalk-white);
 }
 
-.btn-ghost-street:hover {
-  background: #fff;
-  color: #000;
+.street-portal-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #ffffff;
+  transform: translateX(4px);
 }
 
-/* Contact Grid */
-.contact-street-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+.portal-left-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.portal-title-text {
+  font-family: var(--font-street);
+  font-size: 1.2rem;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.portal-tag-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  background: rgba(250, 204, 21, 0.15);
+  border: 1px solid var(--spray-yellow);
+  color: var(--spray-yellow);
+  font-weight: 700;
+}
+
+.portal-desc-text {
+  font-size: 0.8rem;
+  color: var(--raw-dim);
+}
+
+.portal-arrow-action {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--raw-dim);
+}
+
+.street-portal-row:hover .portal-arrow-action {
+  color: var(--spray-yellow);
+}
+
+/* Audio Player (Time Fold Static) */
+.timefold-player-box {
+  background: #08090c;
+  border: 2px solid var(--chalk-white);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.player-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--raw-border);
+  padding-bottom: 1rem;
+}
+
+.player-track-name {
+  font-family: var(--font-street);
+  font-size: 1.6rem;
+  color: #ffffff;
+}
+
+.player-track-sub {
+  font-size: 0.8rem;
+  color: var(--spray-yellow);
+  font-weight: 700;
+}
+
+.player-btns {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
   margin-top: 1.5rem;
 }
 
-.contact-box {
-  background: #090a0d;
-  border: 1px solid var(--border-street);
-  padding: 1.25rem;
+.btn-play-street {
+  width: 52px;
+  height: 52px;
+  background: var(--spray-yellow);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: transform 0.2s ease;
 }
 
-.c-label {
-  font-size: 0.72rem;
-  color: var(--text-dim);
+.btn-play-street:hover {
+  transform: scale(1.08);
+}
+
+.btn-raw-action {
+  background: transparent;
+  border: 1px solid var(--chalk-white);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-raw-action:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Direct Comm Grid */
+.comm-raw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.comm-box {
+  background: #08090c;
+  border: 1px solid var(--raw-border);
+  padding: 1.5rem;
+  border-left: 3px solid var(--spray-yellow);
+}
+
+.comm-label {
+  font-size: 0.75rem;
+  color: var(--raw-dim);
   margin-bottom: 0.4rem;
+  text-transform: uppercase;
 }
 
-.c-val {
-  font-size: 0.95rem;
-  color: #fff;
-  margin-bottom: 0.85rem;
+.comm-value {
+  font-size: 1.1rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 1rem;
 }
 
 /* Responsive */
 @media (max-width: 900px) {
-  .street-frame {
+  .street-canvas {
     padding: 2rem 1.5rem;
   }
-  .street-bottom-bar {
+  .street-footer-bar {
     grid-template-columns: 1fr 1fr;
   }
-  .street-item {
-    grid-template-columns: 40px 1.5fr 1fr;
-  }
-  .s-action {
-    display: none;
-  }
-  .contact-street-grid {
+  .comm-raw-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .top-bar-meta {
+  .header-tools {
     display: none;
   }
-  .street-bottom-bar {
+  .street-footer-bar {
     grid-template-columns: 1fr;
+  }
+  .vault-top-bar {
+    padding: 1rem;
+  }
+  .vault-content-scroll {
+    padding: 1.25rem;
   }
 }

@@ -3,179 +3,197 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iamdustin.com</title>
-  <meta name="description" content="iamdustin.com — street stencil, music, scores, ecosystem.">
+  <title>IAMDUSTIN // STREET CANVASES</title>
+  <meta name="description" content="iamdustin.com — street art, sound synthesis, botanical atelier, and counter-culture manifesto.">
 
-  <!-- Monospace & System Type -->
+  <!-- Monospace & Heavy Street Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Flashlight Mouse Reflection -->
+  <!-- Flashlight Spotlight -->
   <div class="cursor-glow"></div>
 
-  <!-- Main Wall Frame -->
-  <div class="street-frame">
+  <!-- Main Wall Canvas -->
+  <div class="street-canvas">
 
     <!-- Top Raw Header -->
-    <header class="street-top-bar">
-      <a href="#" class="brand-raw">
-        <span class="raw-dot"></span>
-        <span>iamdustin.com</span>
+    <header class="street-header">
+      <a href="#" class="brand-tag">
+        <!-- Basquiat Crown SVG -->
+        <svg class="brand-crown-icon" viewBox="0 0 24 18" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 16L3 2L9 10L12 0L15 10L21 2L24 16H0Z"/>
+        </svg>
+        <span>IAMDUSTIN.COM</span>
       </a>
 
-      <div class="top-bar-meta">
-        <span id="live-clock">2026.11.02 // 00:00:00</span>
-        <button class="btn-open-vault" data-open-vault data-tab="apps">
-          <span>vault [open]</span>
+      <div class="header-tools">
+        <span class="samo-tag">SAMO© // 2026</span>
+        <button class="btn-open-wall" data-open-vault data-tab="ecosystem">
+          <span>THE VAULT [OPEN]</span>
         </button>
       </div>
     </header>
 
-    <!-- Center Concrete Wall with Banksy-Style Stencil -->
-    <main class="street-wall-center">
-      <div class="stencil-clickable" data-open-vault data-tab="apps" title="click to inspect">
-        <img src="assets/user-spray-stencil.png" alt="iamdustin.com stencil" class="stencil-art">
+    <!-- Center Concrete Wall: Banksy Aerosol Stencil with Basquiat Crown -->
+    <main class="wall-hero-center">
+      <!-- 3-Peak Basquiat Crown over logo -->
+      <svg class="basquiat-crown" viewBox="0 0 24 18" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 16L3 2L9 10L12 0L15 10L21 2L24 16H0Z" fill="#facc15" stroke="#000000" stroke-width="1.2"/>
+      </svg>
+
+      <!-- Authentic High-Resolution Stencil File -->
+      <div class="stencil-art-wrap" data-open-vault data-tab="ecosystem" title="click to enter street vault">
+        <img src="assets/brand-stencil-cutout.png" alt="iamdustin.com street stencil" class="stencil-hires-img">
       </div>
-      <p class="stencil-disclaimer">
-        // street stencil on concrete. no institutional representation.
-      </p>
+
+      <!-- Basquiat-Style Crossed Out Words & Oil Stick Tags -->
+      <div class="basquiat-scrawl">
+        <span class="scrawl-item">COMMERCIAL CODE</span>
+        <span class="scrawl-item">CORPORATE FLUFF</span>
+        <span class="scrawl-real">RAW ENAMEL</span>
+        <span style="color: #facc15; font-weight:700;">TIME FOLD STATIC©</span>
+      </div>
     </main>
 
-    <!-- Bottom Street Index -->
-    <footer class="street-bottom-bar">
-      <button class="street-trigger" data-open-vault data-tab="apps">
-        <div><span>[ 01 ]</span><span>ecosystem</span></div>
-        <span class="arrow-icon">→</span>
+    <!-- Bottom Street Navigation -->
+    <footer class="street-footer-bar">
+      <button class="footer-hub-btn" data-open-vault data-tab="ecosystem">
+        <div><span class="hub-num">[ 01 ]</span><span>ECOSYSTEM & STORES</span></div>
+        <span>→</span>
       </button>
 
-      <button class="street-trigger" data-open-vault data-tab="library">
-        <div><span>[ 02 ]</span><span>scores & prints</span></div>
-        <span class="arrow-icon">→</span>
+      <button class="footer-hub-btn" data-open-vault data-tab="sound">
+        <div><span class="hub-num">[ 02 ]</span><span>TIME FOLD STATIC (SUNO)</span></div>
+        <span>→</span>
       </button>
 
-      <button class="street-trigger" data-open-vault data-tab="audio">
-        <div><span>[ 03 ]</span><span>audio stream</span></div>
-        <span class="arrow-icon">→</span>
+      <button class="footer-hub-btn" data-open-vault data-tab="network">
+        <div><span class="hub-num">[ 03 ]</span><span>NETWORK // CODE & SOCIAL</span></div>
+        <span>→</span>
       </button>
 
-      <button class="street-trigger" data-open-vault data-tab="contact">
-        <div><span>[ 04 ]</span><span>enquiries / comm</span></div>
-        <span class="arrow-icon">→</span>
+      <button class="footer-hub-btn" data-open-vault data-tab="comm">
+        <div><span class="hub-num">[ 04 ]</span><span>DIRECT COMM</span></div>
+        <span>→</span>
       </button>
     </footer>
 
   </div>
 
-  <!-- THE VAULT // SLIDE-OUT ASSET DRAWER -->
-  <aside id="vault-drawer" class="vault-drawer" aria-label="vault">
-    <div class="vault-panel">
+  <!-- THE VAULT // STREET DRAWER -->
+  <aside id="street-vault-drawer" class="street-vault-drawer" aria-label="street vault">
+    <div class="street-vault-panel">
 
-      <!-- Drawer Top Bar -->
-      <div class="vault-header-bar">
-        <nav class="vault-tabs">
-          <button class="v-tab-btn active" data-target="apps">01 // ecosystem</button>
-          <button class="v-tab-btn" data-target="library">02 // scores & prints</button>
-          <button class="v-tab-btn" data-target="audio">03 // audio</button>
-          <button class="v-tab-btn" data-target="contact">04 // enquiries</button>
+      <!-- Drawer Bar -->
+      <div class="vault-top-bar">
+        <nav class="vault-tab-group">
+          <button class="v-tab active" data-target="ecosystem">01 // ECOSYSTEM</button>
+          <button class="v-tab" data-target="sound">02 // TIME FOLD STATIC</button>
+          <button class="v-tab" data-target="network">03 // NETWORK</button>
+          <button class="v-tab" data-target="comm">04 // COMM</button>
         </nav>
-        <button id="btn-close-vault" class="btn-close-vault" title="close [esc]">×</button>
+        <button id="btn-close-vault" class="btn-close-wall" title="close [esc]">×</button>
       </div>
 
       <!-- Drawer Content -->
-      <div class="vault-body">
+      <div class="vault-content-scroll">
 
-        <!-- TAB 01: ECOSYSTEM -->
-        <section id="v-apps" class="v-section active">
-          <div class="v-title-wrap">
-            <div class="v-sublabel">// active projects & manifestos</div>
-            <h2 class="v-heading">ecosystem</h2>
+        <!-- TAB 01: ECOSYSTEM & STORES -->
+        <section id="v-ecosystem" class="vault-view active">
+          <div class="vault-heading-box">
+            <div>
+              <div style="font-size:0.75rem; color:var(--spray-yellow); font-weight:700;">// ACTIVE VENTURES & MANIFESTOS</div>
+              <h2 class="vault-heading">STREET ECOSYSTEM</h2>
+            </div>
           </div>
-          <div id="apps-list-container" class="street-list"></div>
+          <div id="ecosystem-list" class="ecosystem-street-list"></div>
         </section>
 
-        <!-- TAB 02: SCORES & PRINTS -->
-        <section id="v-library" class="v-section">
-          <div class="v-title-wrap">
-            <div class="v-sublabel">// sheet music, theory, manuscripts</div>
-            <h2 class="v-heading">scores & prints</h2>
+        <!-- TAB 02: TIME FOLD STATIC (SUNO MUSIC) -->
+        <section id="v-sound" class="vault-view">
+          <div class="vault-heading-box">
+            <div>
+              <div style="font-size:0.75rem; color:var(--spray-yellow); font-weight:700;">// GENERATIVE SOUND PIPELINES</div>
+              <h2 class="vault-heading">TIME FOLD STATIC</h2>
+            </div>
           </div>
 
-          <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
-            <input type="text" id="vault-search" class="btn-ghost-street" style="flex: 1; padding: 0.6rem 0.85rem; font-size: 0.8rem;" placeholder="search archives...">
-          </div>
-
-          <div id="library-list-container" class="street-list"></div>
-        </section>
-
-        <!-- TAB 03: AUDIO STREAM -->
-        <section id="v-audio" class="v-section">
-          <div class="v-title-wrap">
-            <div class="v-sublabel">// suno ai & studio player</div>
-            <h2 class="v-heading">audio stream</h2>
-          </div>
-
-          <div class="audio-card-street">
-            <div class="audio-meta-row">
+          <div class="timefold-player-box">
+            <div class="player-title-row">
               <div>
-                <div id="audio-title" class="audio-name">nocturne in obsidian</div>
-                <div id="audio-artist" class="audio-artist">the brain garden x suno ai</div>
+                <h3 id="track-name" class="player-track-name">Time Fold Static // Movement I</h3>
+                <div id="track-sub" class="player-track-sub">Dustin x Time Fold Static (Suno AI)</div>
               </div>
-              <span id="audio-time" style="font-size: 0.75rem; color: var(--text-dim);">0:00 / 3:42</span>
+              <span id="track-time" style="font-size: 0.85rem; font-weight: 700; color: #fff;">0:00 / 3:42</span>
             </div>
 
-            <div class="audio-controls">
-              <button id="btn-prev-track" class="btn-ghost-street">prev</button>
-              <button id="btn-play-pause" class="btn-street-play">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <div class="player-btns">
+              <button id="btn-prev-audio" class="btn-raw-action">PREV</button>
+              <button id="btn-play-audio" class="btn-play-street" title="play / pause">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
               </button>
-              <button id="btn-next-track" class="btn-ghost-street">next</button>
+              <button id="btn-next-audio" class="btn-raw-action">NEXT</button>
             </div>
           </div>
 
-          <div style="border-top: 1px solid var(--border-street); padding-top: 1.25rem;">
-            <div class="v-sublabel" style="margin-bottom: 0.6rem;">paste direct suno / mp3 stream link</div>
-            <form id="form-suno" style="display: flex; gap: 0.5rem;">
-              <input type="url" id="suno-link" class="btn-ghost-street" style="flex: 1; padding: 0.5rem 0.8rem;" placeholder="https://..." required>
-              <button type="submit" class="btn-ghost-street" style="background: #fff; color: #000;">load</button>
+          <!-- Suno Stream Injector -->
+          <div style="border-top: 1px solid var(--raw-border); padding-top: 1.5rem;">
+            <div style="font-size:0.75rem; color:var(--raw-dim); margin-bottom: 0.75rem;">// INJECT DIRECT SUNO MP3 STREAM URL</div>
+            <form id="form-suno-inject" style="display: flex; gap: 0.75rem;">
+              <input type="url" id="suno-direct-url" class="btn-raw-action" style="flex:1; padding:0.6rem 1rem;" placeholder="https://cdn.suno.ai/... or mp3 stream" required>
+              <button type="submit" class="btn-play-street" style="width: auto; padding: 0 1.5rem; height: 42px;">LOAD STREAM</button>
             </form>
           </div>
         </section>
 
-        <!-- TAB 04: ENQUIRIES / COMM -->
-        <section id="v-contact" class="v-section">
-          <div class="v-title-wrap">
-            <div class="v-sublabel">// direct communication channels</div>
-            <h2 class="v-heading">enquiries & comm</h2>
+        <!-- TAB 03: NETWORK (GITHUB, VERCEL, LINKEDIN) -->
+        <section id="v-network" class="vault-view">
+          <div class="vault-heading-box">
+            <div>
+              <div style="font-size:0.75rem; color:var(--spray-yellow); font-weight:700;">// CODE, DEPLOYS & CONNECTIONS</div>
+              <h2 class="vault-heading">DIGITAL CRUCIBLE</h2>
+            </div>
+          </div>
+          <div id="network-list" class="ecosystem-street-list"></div>
+        </section>
+
+        <!-- TAB 04: COMM & PHONE -->
+        <section id="v-comm" class="vault-view">
+          <div class="vault-heading-box">
+            <div>
+              <div style="font-size:0.75rem; color:var(--spray-yellow); font-weight:700;">// DIRECT WIRES & AGENT TELEMETRY</div>
+              <h2 class="vault-heading">COMMUNICATION</h2>
+            </div>
           </div>
 
-          <div class="contact-street-grid">
-            <div class="contact-box">
-              <div class="c-label">telephone</div>
-              <div id="contact-phone" class="c-val">+1 (555) 019-2834</div>
-              <button class="btn-ghost-street" data-copy="phone">copy number</button>
+          <div class="comm-raw-grid">
+            <div class="comm-box">
+              <div class="comm-label">TELEPHONE</div>
+              <div class="comm-value">+1 (555) 019-2834</div>
+              <button class="btn-raw-action" data-copy="phone">COPY NUMBER</button>
             </div>
 
-            <div class="contact-box">
-              <div class="c-label">zoho mail</div>
-              <div id="contact-email" class="c-val">dustin@iamdustin.com</div>
-              <button class="btn-ghost-street" data-copy="email">copy email</button>
+            <div class="comm-box">
+              <div class="comm-label">ZOHO VERIFIED EMAIL</div>
+              <div class="comm-value">dustin@iamdustin.com</div>
+              <button class="btn-raw-action" data-copy="email">COPY EMAIL</button>
             </div>
 
-            <div class="contact-box">
-              <div class="c-label">github</div>
-              <div class="c-val"><a id="contact-github" href="https://github.com/iamdustins" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">iamdustins</a></div>
-              <a href="https://github.com/iamdustins" target="_blank" rel="noopener" class="btn-ghost-street">open github →</a>
+            <div class="comm-box">
+              <div class="comm-label">GITHUB ENGINEERING</div>
+              <div class="comm-value">iamdustins</div>
+              <a href="https://github.com/iamdustins" target="_blank" rel="noopener" class="btn-raw-action">OPEN GITHUB →</a>
             </div>
 
-            <div class="contact-box">
-              <div class="c-label">hermes daemon</div>
-              <div class="c-val" style="color: #22c55e;">online // listening</div>
-              <span style="font-size: 0.72rem; color: var(--text-dim);">endpoint: data/site-content.json</span>
+            <div class="comm-box">
+              <div class="comm-label">HERMES AGENT CORE</div>
+              <div class="comm-value" style="color: #22c55e;">ONLINE // WATCHING</div>
+              <span style="font-size:0.75rem; color:var(--raw-dim);">TARGET: data/site-content.json</span>
             </div>
           </div>
         </section>
@@ -183,20 +201,6 @@
       </div>
     </div>
   </aside>
-
-  <!-- PDF / Document Preview Lightbox -->
-  <div id="doc-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:2000; align-items:center; justify-content:center; padding:2rem;">
-    <div style="background:#0e0f14; border:1px solid var(--border-street); max-width:720px; width:100%; padding:2rem;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; border-bottom:1px solid var(--border-street); padding-bottom:0.75rem;">
-        <h3 id="doc-title" style="font-size:1.2rem; color:#fff;"></h3>
-        <button id="doc-close" class="btn-ghost-street">×</button>
-      </div>
-      <p id="doc-summary" style="font-size:0.85rem; color:var(--text-dim); line-height:1.6; margin-bottom:1.5rem;"></p>
-      <div style="display:flex; justify-content:flex-end;">
-        <a id="doc-link" href="#" target="_blank" rel="noopener" class="btn-ghost-street" style="background:#fff; color:#000;">open file →</a>
-      </div>
-    </div>
-  </div>
 
   <script src="js/app.js"></script>
 </body>
