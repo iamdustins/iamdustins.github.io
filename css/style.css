@@ -27,10 +27,11 @@
 html, body {
   width: 100%;
   height: 100%;
-  background-color: var(--street-wall);
+  background-color: #0c0d10;
+  /* Pure authentic user background texture from your uploaded files */
   background-image: 
-    radial-gradient(circle at 50% 40%, rgba(12, 13, 16, 0.45) 0%, rgba(4, 5, 7, 0.96) 100%),
-    url("../assets/street-wall.jpg");
+    radial-gradient(circle at 50% 40%, rgba(12, 13, 16, 0.5) 0%, rgba(4, 5, 7, 0.95) 100%),
+    url("../assets/matte-card-hires.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
