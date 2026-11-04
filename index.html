@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>iamdustin.com</title>
-  <meta name="description" content="iamdustin.com">
+  <meta name="description" content="iamdustin.com — mechanical ledger, sonic debris, botanical sanctuaries, and ancient translations.">
   <meta property="og:title" content="iamdustin.com">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iamdustin.com">
@@ -37,6 +37,7 @@
 
       <section class="hero-dispatch">
         <h1 class="typed-headline">iamdustin.com</h1>
+        <p class="typed-slug">mechanical ledger, sonic debris, botanical sanctuaries &amp; translation archives.</p>
       </section>
 
       <hr class="type-divider">
@@ -49,7 +50,10 @@
       <hr class="type-divider">
 
       <section id="audio-section">
-        <span class="section-label">[ 02 ] TIME FOLD STATIC</span>
+        <div class="section-header-row">
+          <span class="section-label">[ 02 ] TIME FOLD STATIC</span>
+          <a href="https://suno.com/@timefoldstatic" target="_blank" rel="noopener noreferrer" class="profile-link-pill">[ suno @timefoldstatic &nearr; ]</a>
+        </div>
         <div class="audio-block">
           <div class="audio-header-bar">
             <div>
@@ -75,15 +79,25 @@
 
       <hr class="type-divider">
 
+      <section id="diary-section">
+        <div class="section-header-row">
+          <span class="section-label">[ 03 ] TRANSLATION DIARY // MANUSCRIPTS</span>
+          <span class="section-subnote">scans, marginalia &amp; field translations</span>
+        </div>
+        <div id="diary-feed" class="diary-feed"></div>
+      </section>
+
+      <hr class="type-divider">
+
       <section>
-        <span class="section-label">[ 03 ] ELSEWHERE</span>
+        <span class="section-label">[ 04 ] ELSEWHERE</span>
         <ul id="elsewhere-list" class="manifest-list compact"></ul>
         <noscript><p><a class="manifest-link" href="https://github.com/iamdustins">github</a></p></noscript>
       </section>
 
       <section id="contact-section" hidden>
         <hr class="type-divider">
-        <span class="section-label">[ 04 ] CONTACT</span>
+        <span class="section-label">[ 05 ] CONTACT</span>
         <table class="comm-table" id="contact-table"></table>
       </section>
 
@@ -93,6 +107,19 @@
       </footer>
 
     </article>
+  </div>
+
+  <!-- Manuscript Image Lightbox Modal -->
+  <div id="image-modal" class="street-modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="modal-caption">
+    <div class="street-modal-box">
+      <div class="modal-header">
+        <span id="modal-caption" class="modal-caption">plate inspection</span>
+        <button id="modal-close" class="btn-type" type="button" aria-label="close modal">[ close &times; ]</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="manuscript scan" class="modal-scan-img">
+      </div>
+    </div>
   </div>
 
   <script src="js/app.js"></script>

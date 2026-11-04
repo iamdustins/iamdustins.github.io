@@ -1,26 +1,49 @@
 {
-  "_readme": "Single source of truth for iamdustin.com. Edit this file (by hand or with an agent) and the whole page updates. status: 'live' = clickable link, 'soon' = shown dimmed and not clickable. To go live: set url and change status to 'live'.",
+  "_readme": "Single source of truth for iamdustin.com. Edit this file to update the site. status: 'live' = clickable link, 'soon' = dimmed text. To add translation diary entries, add an item to the 'diary' array below.",
   "profile": {
     "domain": "iamdustin.com",
-    "email": "",
-    "phone": ""
+    "email": "hello@iamdustin.com",
+    "phone": "210-365-4391",
+    "status_note": "dispatch open // ledger live"
   },
   "ecosystem": [
-    { "id": "fwtt",        "title": "fuck what they told you", "tag": "words",    "url": "https://fuckwhattheytoldyou.com", "status": "soon" },
-    { "id": "plants",      "title": "the plant shop",          "tag": "etsy",     "url": "",                                "status": "soon" },
-    { "id": "braingarden", "title": "the brain garden",        "tag": "piano",    "url": "",                                "status": "soon" },
-    { "id": "walnut",      "title": "the magic walnut",        "tag": "craft",    "url": "",                                "status": "soon" },
-    { "id": "drip",        "title": "ai drip",                 "tag": "suno tool","url": "",                                "status": "soon" },
-    { "id": "pitchaxis",   "title": "pitch axis",              "tag": "theory",   "url": "",                                "status": "soon" }
+    { "id": "walnut-sanctuary", "title": "the magic walnut sanctuary",     "tag": "sanctuary", "url": "https://iamdustins.github.io/the-magic-walnut-sanctuary/", "status": "live" },
+    { "id": "plants-etsy",      "title": "the plant shop",                 "tag": "etsy",      "url": "https://www.etsy.com/shop/TheMagicWalnutPlants",            "status": "live" },
+    { "id": "plants-fb",        "title": "the magic walnut plant shoppe",  "tag": "facebook",  "url": "https://www.facebook.com/themagicwalnutplantshoppe",         "status": "live" },
+    { "id": "fwtt",             "title": "fuck what they told you",        "tag": "words",     "url": "https://fuckwhattheytoldyou.com",                           "status": "soon" },
+    { "id": "braingarden",      "title": "the brain garden",               "tag": "piano",     "url": "https://braingarden.iamdustin.com",                         "status": "soon" },
+    { "id": "drip",             "title": "ai drip",                        "tag": "suno tool", "url": "",                                                          "status": "soon" },
+    { "id": "pitchaxis",        "title": "pitch axis",                     "tag": "theory",    "url": "",                                                          "status": "soon" }
+  ],
+  "diary": [
+    {
+      "id": "folio-001",
+      "date": "2026-11-04",
+      "title": "fragment i: on acoustic resonance & memory",
+      "source": "latin codex fragment // marginal gloss ms-204",
+      "summary": "transcription and field translation of a marginal acoustic passage examining resonant frequencies in hollow chambers.",
+      "original_text": "omnis sonus in aere continuo motu diffunditur, nec penitus extinguitur, sed tenuius resonat in parietibus secretis. qui fides intendit, veteri voci respondet.",
+      "translation": "every sound is diffused in the air with continuous motion; it is not utterly extinguished, but resonates ever more faintly within secret walls. whoever tightens the strings answers an ancient voice.",
+      "notes": "recovered from high-contrast multispectral capture. ink oxidation along the lower margin suggests iron gall composition circa 14th century. translation focuses on preserving the physical acoustics vocabulary.",
+      "images": [
+        {
+          "url": "assets/brand-stencil-hires.jpg",
+          "caption": "manuscript plate 01 -- high-contrast optical capture of folio verso"
+        }
+      ],
+      "pdf": "",
+      "status": "live"
+    }
   ],
   "elsewhere": [
-    { "id": "github",   "title": "github",   "url": "https://github.com/iamdustins", "status": "live" },
-    { "id": "suno",     "title": "suno",     "url": "",                              "status": "soon" },
-    { "id": "linkedin", "title": "linkedin", "url": "",                              "status": "soon" },
-    { "id": "vercel",   "title": "vercel",   "url": "",                              "status": "soon" }
+    { "id": "github",   "title": "github",   "tag": "iamdustins",             "url": "https://github.com/iamdustins",                     "status": "live" },
+    { "id": "suno",     "title": "suno",     "tag": "@timefoldstatic",        "url": "https://suno.com/@timefoldstatic",                 "status": "live" },
+    { "id": "facebook", "title": "facebook", "tag": "dustinrobertstephens",   "url": "https://www.facebook.com/dustinrobertstephens",     "status": "live" },
+    { "id": "etsy",     "title": "etsy",     "tag": "TheMagicWalnutPlants",   "url": "https://www.etsy.com/shop/TheMagicWalnutPlants",    "status": "live" }
   ],
   "tape": {
     "title": "time fold static",
+    "profile_url": "https://suno.com/@timefoldstatic",
     "tracks": []
   }
 }
