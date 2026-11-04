@@ -1,133 +1,26 @@
 {
+  "_readme": "Single source of truth for iamdustin.com. Edit this file (by hand or with an agent) and the whole page updates. status: 'live' = clickable link, 'soon' = shown dimmed and not clickable. To go live: set url and change status to 'live'.",
   "profile": {
-    "name": "dustin",
     "domain": "iamdustin.com",
-    "phone": "+1 (555) 019-2834",
-    "email": "dustin@iamdustin.com",
-    "github": "https://github.com/iamdustins",
-    "linkedin": "https://linkedin.com/in/iamdustins",
-    "vercel": "https://vercel.com/iamdustins",
-    "etsy": "https://etsy.com",
-    "location": "underground // alley // studio",
-    "status": "street active"
+    "email": "",
+    "phone": ""
   },
   "ecosystem": [
-    {
-      "id": "fwtt",
-      "title": "fuckwhattheytoldyou.com",
-      "subdomain": "fwtt.iamdustin.com",
-      "sub": "sovereign philosophy, mental autonomy & counter-culture manifesto",
-      "url": "https://fuckwhattheytoldyou.com",
-      "tag": "manifesto",
-      "category": "philosophy"
-    },
-    {
-      "id": "braingarden",
-      "title": "the brain garden piano studio",
-      "subdomain": "braingarden.iamdustin.com",
-      "sub": "pre-1920 classical piano discipline, Bach, counterpoint & tactile touch",
-      "url": "#piano-studio",
-      "tag": "piano studio",
-      "category": "pedagogy"
-    },
-    {
-      "id": "magicwalnut",
-      "title": "the magic walnut",
-      "subdomain": "magicwalnut.iamdustin.com",
-      "sub": "woodcraft, organic forms, botanical curiosities & natural sculptures",
-      "url": "#magic-walnut",
-      "tag": "botanical / craft",
-      "category": "living art"
-    },
-    {
-      "id": "plants",
-      "title": "the plant shop // etsy atelier",
-      "subdomain": "plants.iamdustin.com",
-      "sub": "architectural flora, rare tropical cultivars, moss & living terrariums",
-      "url": "https://etsy.com",
-      "tag": "etsy shop",
-      "category": "living art"
-    },
-    {
-      "id": "ai-drip",
-      "title": "ai drip // suno prompt studio",
-      "subdomain": "drip.iamdustin.com",
-      "sub": "generative audio prompt engineering, style matrix & acoustic drip pipeline",
-      "url": "#ai-drip",
-      "tag": "audio engine",
-      "category": "sound"
-    },
-    {
-      "id": "pitch-axis",
-      "title": "pitch axis theory // modal crucible",
-      "subdomain": "theory.iamdustin.com",
-      "sub": "advanced harmonic theory, modal interchange, voice-leading & pedal-point pedagogy",
-      "url": "#pitch-axis",
-      "tag": "pedagogy",
-      "category": "pedagogy"
-    },
-    {
-      "id": "time-fold-static",
-      "title": "time fold static",
-      "subdomain": "static.iamdustin.com",
-      "sub": "analog synthesis, ambient polyphony & Suno AI sound experiments",
-      "url": "#time-fold-static",
-      "tag": "suno audio",
-      "category": "sound"
-    },
-    {
-      "id": "github-core",
-      "title": "github.com/iamdustins",
-      "subdomain": "code.iamdustin.com",
-      "sub": "autonomous agents, Hermes daemon workflows & algorithmic systems",
-      "url": "https://github.com/iamdustins",
-      "tag": "open source",
-      "category": "code"
-    },
-    {
-      "id": "vercel-cloud",
-      "title": "vercel.com/iamdustins",
-      "subdomain": "apps.iamdustin.com",
-      "sub": "edge application hosting, react builds & live digital crucibles",
-      "url": "https://vercel.com/iamdustins",
-      "tag": "cloud edge",
-      "category": "cloud"
-    },
-    {
-      "id": "linkedin-channel",
-      "title": "linkedin.com/in/iamdustins",
-      "subdomain": "connect.iamdustin.com",
-      "sub": "collaborations, strategic partnerships & digital advisory",
-      "url": "https://linkedin.com/in/iamdustins",
-      "tag": "network",
-      "category": "network"
-    }
+    { "id": "fwtt",        "title": "fuck what they told you", "tag": "words",    "url": "https://fuckwhattheytoldyou.com", "status": "soon" },
+    { "id": "plants",      "title": "the plant shop",          "tag": "etsy",     "url": "",                                "status": "soon" },
+    { "id": "braingarden", "title": "the brain garden",        "tag": "piano",    "url": "",                                "status": "soon" },
+    { "id": "walnut",      "title": "the magic walnut",        "tag": "craft",    "url": "",                                "status": "soon" },
+    { "id": "drip",        "title": "ai drip",                 "tag": "suno tool","url": "",                                "status": "soon" },
+    { "id": "pitchaxis",   "title": "pitch axis",              "tag": "theory",   "url": "",                                "status": "soon" }
   ],
-  "music": {
-    "project": "time fold static",
-    "provider": "Suno AI x Dustin",
-    "tracks": [
-      {
-        "id": "t1",
-        "title": "nocturne in obsidian",
-        "artist": "the brain garden x suno ai",
-        "duration": "3:42",
-        "url": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=piano-moment-9835.mp3"
-      },
-      {
-        "id": "t2",
-        "title": "pitch axis & chalk chiaroscuro",
-        "artist": "time fold static",
-        "duration": "2:55",
-        "url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=reflected-light-14797.mp3"
-      },
-      {
-        "id": "t3",
-        "title": "ai drip // counterpoint in spray enamel",
-        "artist": "dustin x suno",
-        "duration": "3:18",
-        "url": "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f77c30.mp3?filename=ambient-piano-amp-strings-10711.mp3"
-      }
-    ]
+  "elsewhere": [
+    { "id": "github",   "title": "github",   "url": "https://github.com/iamdustins", "status": "live" },
+    { "id": "suno",     "title": "suno",     "url": "",                              "status": "soon" },
+    { "id": "linkedin", "title": "linkedin", "url": "",                              "status": "soon" },
+    { "id": "vercel",   "title": "vercel",   "url": "",                              "status": "soon" }
+  ],
+  "tape": {
+    "title": "time fold static",
+    "tracks": []
   }
 }

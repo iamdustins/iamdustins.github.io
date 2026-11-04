@@ -422,3 +422,14 @@ html, body {
     padding-left: 0;
   }
 }
+
+/* --- v2: data-driven states --- */
+.manifest-entry.is-soon { opacity: 0.55; }
+.manifest-link-off { color: var(--ink-black); font-weight: 700; cursor: default; }
+.manifest-list.compact { gap: 0.6rem; }
+.tape-msg { min-height: 1.2em; margin-top: 0.6rem; font-size: 0.78rem; color: var(--spray-red); }
+.btn-type:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-type:disabled:hover { background: transparent; color: var(--ink-black); }
+.typed-headline { margin-bottom: 0; }
+.manifest-link:focus-visible, .btn-type:focus-visible, .comm-copy-btn:focus-visible, .input-type:focus-visible { outline: 2px solid var(--spray-red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .floating-bg-logo { animation: none; } }

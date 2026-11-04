@@ -1,256 +1,171 @@
-/* ==========================================================================
-   IAMDUSTIN.COM — APPLICATION SCRIPT
-   ========================================================================== */
-
 (function () {
   'use strict';
 
-  let siteData = null;
-  let audioElement = new Audio();
-  let isPlaying = false;
-  let currentTrackIndex = 0;
+  let data = null;
+  let tracks = [];
+  let idx = 0;
+  let playing = false;
+  const audio = new Audio();
 
-  // Flashlight Mouse Reflection
-  function initFlashlight() {
+  const $ = (id) => document.getElementById(id);
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Only http(s) URLs are ever linked.
+  function safeUrl(u) {
+    try {
+      const p = new URL(u);
+      return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '';
+    } catch (e) { return ''; }
+  }
+
+  // Cursor glow
+  function initGlow() {
     const glow = document.querySelector('.cursor-glow');
-    if (!glow) return;
-
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight / 2;
-    let curX = targetX;
-    let curY = targetY;
-
-    window.addEventListener('mousemove', (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-    });
-
-    function update() {
-      curX += (targetX - curX) * 0.08;
-      curY += (targetY - curY) * 0.08;
-      glow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
-      requestAnimationFrame(update);
-    }
-    update();
+    if (!glow || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty;
+    addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    (function loop() {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      glow.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    })();
   }
 
-  // Typewriter Live Date
-  function initLiveDate() {
-    const el = document.getElementById('live-date');
-    if (!el) return;
+  function initDate() {
     const now = new Date();
-    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-    const mo = months[now.getMonth()];
-    const da = String(now.getDate()).padStart(2, '0');
-    const yr = now.getFullYear();
-    el.textContent = `${mo} ${da}, ${yr}`;
+    const m = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][now.getMonth()];
+    $('live-date').textContent = `${m} ${String(now.getDate()).padStart(2, '0')}, ${now.getFullYear()}`;
+    $('live-year').textContent = now.getFullYear();
   }
 
-  // Audio Machine (Time Fold Static)
-  function initAudio() {
-    if (!siteData || !siteData.music || !siteData.music.tracks.length) return;
-    loadTrack(0);
-
-    const playBtn = document.getElementById('btn-play');
-    const prevBtn = document.getElementById('btn-prev');
-    const nextBtn = document.getElementById('btn-next');
-
-    if (playBtn) playBtn.addEventListener('click', toggleAudio);
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        const len = siteData.music.tracks.length;
-        currentTrackIndex = (currentTrackIndex - 1 + len) % len;
-        loadTrack(currentTrackIndex);
-        if (isPlaying) playAudio();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        const len = siteData.music.tracks.length;
-        currentTrackIndex = (currentTrackIndex + 1) % len;
-        loadTrack(currentTrackIndex);
-        if (isPlaying) playAudio();
-      });
-    }
-
-    audioElement.addEventListener('timeupdate', () => {
-      const timeEl = document.getElementById('track-time');
-      if (timeEl && audioElement.duration) {
-        const c = Math.floor(audioElement.currentTime);
-        const d = Math.floor(audioElement.duration);
-        timeEl.textContent = `${Math.floor(c/60)}:${String(c%60).padStart(2,'0')} / ${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`;
-      }
-    });
-
-    audioElement.addEventListener('ended', () => {
-      const len = siteData.music.tracks.length;
-      currentTrackIndex = (currentTrackIndex + 1) % len;
-      loadTrack(currentTrackIndex);
-      playAudio();
-    });
-
-    // Suno stream injection
-    const form = document.getElementById('form-suno');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('suno-url');
-        const url = input?.value.trim();
-        if (url) {
-          siteData.music.tracks.unshift({
-            title: "time fold static // live stream",
-            artist: "dustin studio",
-            url: url
-          });
-          loadTrack(0);
-          playAudio();
-          input.value = '';
-        }
-      });
-    }
-  }
-
-  function loadTrack(idx) {
-    const t = siteData.music.tracks[idx];
-    if (!t) return;
-    currentTrackIndex = idx;
-    const nameEl = document.getElementById('track-name');
-    const artistEl = document.getElementById('track-artist');
-    if (nameEl) nameEl.textContent = t.title.toLowerCase();
-    if (artistEl) artistEl.textContent = t.artist.toLowerCase();
-    audioElement.src = t.url;
-  }
-
-  function toggleAudio() {
-    isPlaying ? pauseAudio() : playAudio();
-  }
-
-  function playAudio() {
-    audioElement.play().then(() => {
-      isPlaying = true;
-      const btn = document.getElementById('btn-play');
-      if (btn) btn.textContent = '[ pause ]';
-    }).catch(e => console.log('Audio playback interaction needed', e));
-  }
-
-  function pauseAudio() {
-    audioElement.pause();
-    isPlaying = false;
-    const btn = document.getElementById('btn-play');
-    if (btn) btn.textContent = '[ play ]';
-  }
-
-  // Interactive Modals for AI Drip, Pitch Axis & Piano Studio
-  function initModals() {
-    const modal = document.getElementById('info-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalBody = document.getElementById('modal-body');
-    const modalClose = document.getElementById('modal-close');
-    const modalAction = document.getElementById('modal-action-btn');
-
-    function openModal(title, text) {
-      if (!modal) return;
-      modalTitle.textContent = title;
-      modalBody.innerHTML = text;
-      modal.classList.add('open');
-    }
-
-    function closeModal() {
-      modal?.classList.remove('open');
-    }
-
-    modalClose?.addEventListener('click', closeModal);
-    modalAction?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    // AI Drip Trigger
-    document.getElementById('link-aidrip')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(
-        'ai drip // suno prompt studio',
-        `<p><strong>Acoustic drip pipelines & generative sound synthesis.</strong></p>
-         <p style="margin-top:0.75rem;">A precision prompt matrix designed for Suno AI audio pipelines, combining tactile pre-1920 polyphonic harmonics with modern synthetic saturation.</p>
-         <p style="margin-top:0.75rem;">Status: <span style="color:#10b981; font-weight:700;">active pipeline</span> // integrated with Time Fold Static below.</p>`
-      );
-    });
-
-    // Pitch Axis Theory Trigger
-    document.getElementById('link-pitchaxis')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(
-        'pitch axis theory // modal crucible',
-        `<p><strong>Harmonic theory & modal interchange pedagogy.</strong></p>
-         <p style="margin-top:0.75rem;">Pitch Axis theory establishes an unwavering tonal center (pedal-point axis) across which parallel modes shift (Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian). Used by classical and modern harmonic architects to generate controlled dissonance and emotional weight.</p>
-         <p style="margin-top:0.75rem;">Curriculum materials archived at The Brain Garden Piano Studio.</p>`
-      );
-    });
-
-    // Piano Studio Trigger
-    document.getElementById('link-piano')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(
-        'the brain garden piano studio // braingarden.iamdustin.com',
-        `<p><strong>Pre-1920 classical piano pedagogy & tactile touch.</strong></p>
-         <p style="margin-top:0.75rem;">Private atelier dedicated to Bach polyphony, Chopin cantabile rubato, and neural keyboard technique. Focus on physical weight transfer and acoustic depth.</p>
-         <p style="margin-top:0.75rem;">Subdomain configured: <span style="font-family:var(--font-typewriter); font-weight:700;">braingarden.iamdustin.com</span></p>
-         <p style="margin-top:0.75rem;">Direct enquiries via telephone or Zoho email below.</p>`
-      );
-    });
-
-    // Magic Walnut Trigger
-    document.getElementById('link-magicwalnut')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal(
-        'the magic walnut // magicwalnut.iamdustin.com',
-        `<p><strong>Woodcraft, organic botanical curiosities & natural sculptures.</strong></p>
-         <p style="margin-top:0.75rem;">Tactile physical craft, carved hardwood forms, rare specimens, and botanical explorations.</p>
-         <p style="margin-top:0.75rem;">Subdomain configured: <span style="font-family:var(--font-typewriter); font-weight:700;">magicwalnut.iamdustin.com</span></p>`
-      );
-    });
-
-    // Time Fold Static Trigger
-    document.getElementById('link-audio')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.getElementById('audio-section')?.scrollIntoView({ behavior: 'smooth' });
+  // One renderer for every list on the page: live = link, soon = dim text.
+  function renderList(el, items, showTag) {
+    el.innerHTML = '';
+    items.forEach((item, i) => {
+      const url = safeUrl(item.url || '');
+      const live = item.status === 'live' && url;
+      const li = document.createElement('li');
+      li.className = 'manifest-entry' + (live ? '' : ' is-soon');
+      const name = live
+        ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="manifest-link">${esc(item.title)}</a>`
+        : `<span class="manifest-link-off">${esc(item.title)}</span>`;
+      const right = live
+        ? (showTag && item.tag ? `[ ${esc(item.tag)} ]` : '')
+        : '[ soon ]';
+      li.innerHTML = `
+        <div class="manifest-left">
+          <span class="manifest-num">${String(i + 1).padStart(2, '0')}.</span>${name}
+        </div>
+        <span class="manifest-tag">${right}${live ? '' : (showTag && item.tag ? ` ${esc(item.tag)}` : '')}</span>`;
+      el.appendChild(li);
     });
   }
 
-  // Copy helper
-  function initCopy() {
-    document.querySelectorAll('[data-copy]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const type = btn.getAttribute('data-copy');
-        const val = type === 'phone' ? '+1 (555) 019-2834' : 'dustin@iamdustin.com';
-        navigator.clipboard.writeText(val).then(() => {
-          btn.textContent = '[copied]';
-          setTimeout(() => {
-            btn.textContent = '[copy]';
-          }, 1500);
+  function renderContact() {
+    const p = data.profile || {};
+    const rows = [];
+    if (p.email) rows.push(['email', p.email, 'email']);
+    if (p.phone) rows.push(['phone', p.phone, 'phone']);
+    if (!rows.length) return;
+    const table = $('contact-table');
+    table.innerHTML = '';
+    rows.forEach(([label, value]) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${label}</td><td><span>${esc(value)}</span> <button class="comm-copy-btn" type="button">[copy]</button></td>`;
+      tr.querySelector('button').addEventListener('click', (e) => {
+        navigator.clipboard.writeText(value).then(() => {
+          e.target.textContent = '[copied]';
+          setTimeout(() => (e.target.textContent = '[copy]'), 1400);
         });
       });
+      table.appendChild(tr);
+    });
+    $('contact-section').hidden = false;
+  }
+
+  // Tape player
+  function normalizeAudioUrl(u) {
+    // suno.com/song/<uuid> -> direct mp3 (common Suno CDN pattern; not guaranteed)
+    const m = u.match(/suno\.com\/song\/([0-9a-f-]{36})/i);
+    return m ? `https://cdn1.suno.ai/${m[1]}.mp3` : u;
+  }
+
+  function setControls() {
+    const has = tracks.length > 0;
+    ['btn-prev', 'btn-play', 'btn-next'].forEach((id) => ($(id).disabled = !has));
+  }
+
+  function loadTrack(i) {
+    const t = tracks[i];
+    if (!t) return;
+    idx = i;
+    $('track-name').textContent = t.title;
+    $('track-artist').textContent = t.artist ? ` — ${t.artist}` : '';
+    audio.src = t.url;
+    setControls();
+  }
+
+  function play() {
+    audio.play().then(() => { playing = true; $('btn-play').textContent = '[ pause ]'; })
+      .catch(() => { $('tape-msg').textContent = 'could not play that link. try a direct .mp3.'; });
+  }
+  function pause() { audio.pause(); playing = false; $('btn-play').textContent = '[ play ]'; }
+
+  function step(d) {
+    if (!tracks.length) return;
+    loadTrack((idx + d + tracks.length) % tracks.length);
+    if (playing) play();
+  }
+
+  function initTape() {
+    tracks = ((data.tape && data.tape.tracks) || []).filter((t) => safeUrl(t.url));
+    if (tracks.length) loadTrack(0);
+    setControls();
+
+    $('btn-play').addEventListener('click', () => (playing ? pause() : play()));
+    $('btn-prev').addEventListener('click', () => step(-1));
+    $('btn-next').addEventListener('click', () => step(1));
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const f = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      $('track-time').textContent = `${f(audio.currentTime)} / ${f(audio.duration)}`;
+    });
+    audio.addEventListener('ended', () => step(1));
+    audio.addEventListener('error', () => { $('tape-msg').textContent = 'that link would not load. try a direct .mp3.'; });
+
+    $('form-suno').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = $('suno-url').value.trim();
+      const url = safeUrl(normalizeAudioUrl(raw));
+      if (!url) { $('tape-msg').textContent = 'not a valid link.'; return; }
+      $('tape-msg').textContent = '';
+      tracks.unshift({ title: 'loaded tape', artist: '', url });
+      loadTrack(0);
+      play();
+      $('suno-url').value = '';
     });
   }
 
-  // Bootloader
-  document.addEventListener('DOMContentLoaded', async () => {
-    initFlashlight();
-    initLiveDate();
-    initCopy();
-    initModals();
+  async function boot() {
+    initGlow();
+    initDate();
     try {
-      const res = await fetch('data/site-content.json');
-      if (res.ok) {
-        siteData = await res.json();
-      }
+      const res = await fetch('data/site-content.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      data = await res.json();
     } catch (e) {
-      console.warn('Fallback data loaded');
+      console.warn('could not load data/site-content.json', e);
+      data = { profile: {}, ecosystem: [], elsewhere: [{ title: 'github', url: 'https://github.com/iamdustins', status: 'live' }], tape: { tracks: [] } };
     }
-    initAudio();
-  });
+    renderList($('ecosystem-list'), data.ecosystem || [], true);
+    renderList($('elsewhere-list'), data.elsewhere || [], false);
+    renderContact();
+    initTape();
+  }
+
+  document.addEventListener('DOMContentLoaded', boot);
 })();
