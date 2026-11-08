@@ -10,7 +10,7 @@
     { "id": "walnut-sanctuary", "title": "the magic walnut sanctuary",     "tag": "sanctuary", "url": "https://iamdustins.github.io/the-magic-walnut-sanctuary/", "status": "live" },
     { "id": "plants-etsy",      "title": "the plant shop",                 "tag": "etsy",      "url": "https://www.etsy.com/shop/TheMagicWalnutPlants",            "status": "live" },
     { "id": "plants-fb",        "title": "the magic walnut plant shoppe",  "tag": "facebook",  "url": "https://www.facebook.com/themagicwalnutplantshoppe",         "status": "live" },
-    { "id": "fwtt",             "title": "fuck what they told you",        "tag": "words",     "url": "https://fuckwhattheytoldyou.com",                           "status": "soon" },
+    { "id": "fwtt",             "title": "fuck what they told you",        "tag": "translation lab", "url": "fwtt/",                                         "status": "live" },
     { "id": "braingarden",      "title": "the brain garden",               "tag": "piano",     "url": "https://braingarden.iamdustin.com",                         "status": "soon" },
     { "id": "drip",             "title": "ai drip",                        "tag": "suno tool", "url": "",                                                          "status": "soon" },
     { "id": "pitchaxis",        "title": "pitch axis",                     "tag": "theory",    "url": "",                                                          "status": "soon" }

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fuck what they told you // translation laboratory</title>
+  <meta name="description" content="fuck what they told you — uncensored primary source translation & manuscript archiver.">
+  <meta property="og:title" content="fuck what they told you // translation laboratory">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0c0f">
+
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+
+  <!-- Typewriter Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <!-- PDF.js for rendering PDF documents directly in-browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="floating-bg-logo-wrap" aria-hidden="true">
+    <img src="../assets/brand-lockup-pristine.png" alt="" class="floating-bg-logo">
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="glass-viewport">
+    <article class="typewriter-sheet">
+
+      <!-- Navigation & Street Dispatch Header -->
+      <header class="sheet-header">
+        <a href="../" class="nav-back-link">&laquo; return to iamdustin.com</a>
+        <div class="header-right-tools">
+          <button id="btn-toggle-key" class="btn-type-pill" type="button" title="Configure LLM API key">
+            [ api key: <span id="key-status-label">configure</span> ]
+          </button>
+          <span class="stamp-red">FWTTY.COM</span>
+        </div>
+      </header>
+
+      <!-- API Key Settings Drawer (Collapsible) -->
+      <section id="key-drawer" class="key-drawer" hidden>
+        <div class="key-drawer-inner">
+          <div class="key-drawer-header">
+            <strong>[ LLM MODEL CONFIGURATION ]</strong>
+            <span class="subtext">stored securely in your local browser only</span>
+          </div>
+          <div class="key-inputs-row">
+            <input type="password" id="api-key-input" class="input-type" placeholder="paste Google Gemini API key (AIzaSy...)" autocomplete="off">
+            <select id="model-select" class="select-type">
+              <option value="gemini-2.5-flash">gemini 2.5 flash (fastest &amp; sharp)</option>
+              <option value="gemini-2.5-pro">gemini 2.5 pro (deep philology)</option>
+              <option value="gemini-2.0-flash">gemini 2.0 flash</option>
+            </select>
+            <button id="btn-save-key" class="btn-type" type="button">save key</button>
+            <button id="btn-clear-key" class="btn-type danger" type="button">clear</button>
+          </div>
+          <p class="key-help">
+            need a free key? get one at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="manifest-link">aistudio.google.com</a>. your key is never transmitted anywhere except directly to Google's API endpoint.
+          </p>
+        </div>
+      </section>
+
+      <!-- Hero Dispatch -->
+      <section class="hero-dispatch">
+        <h1 class="typed-headline">fuck what they told you</h1>
+        <p class="typed-slug">
+          primary source manuscript translation laboratory &amp; archival ledger. upload ancient folios, screenshots, or pdf documents to transcribe and render them into english.
+        </p>
+      </section>
+
+      <hr class="type-divider">
+
+      <!-- Section 01: Intake & Upload -->
+      <section id="intake-section">
+        <div class="section-header-row">
+          <span class="section-label">[ 01 ] INTAKE // UPLOAD MANUSCRIPT OR PDF</span>
+          <span class="section-subnote">png, jpg, webp, pdf or ctrl+v paste</span>
+        </div>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0">
+          <input type="file" id="file-input" class="file-input-hidden" accept="image/png,image/jpeg,image/webp,application/pdf">
+          <div class="drop-content">
+            <div class="drop-icon">[ + ]</div>
+            <p class="drop-prompt">
+              <strong>drag &amp; drop manuscript screenshot or pdf here</strong>
+            </p>
+            <p class="drop-subprompt">or click to browse filesystem &bull; or paste screenshot directly with [ ctrl + v ]</p>
+          </div>
+        </div>
+
+        <!-- File Preview & Context Controls -->
+        <div id="preview-panel" class="preview-panel" hidden>
+          <div class="preview-stage">
+            <div class="preview-image-wrap">
+              <img id="image-preview" src="" alt="uploaded manuscript scan" class="preview-thumb">
+              <div id="pdf-badge" class="pdf-badge" hidden>[ pdf document loaded ]</div>
+            </div>
+            <div class="preview-info">
+              <div class="preview-meta-row">
+                <strong id="file-name-display" class="file-name-display">sample.jpg</strong>
+                <button id="btn-remove-file" class="btn-type-subtle" type="button">[ remove &times; ]</button>
+              </div>
+
+              <div class="intake-form-fields">
+                <div class="form-field">
+                  <label for="meta-title" class="field-label">suggested title / identifier (optional):</label>
+                  <input type="text" id="meta-title" class="input-type" placeholder="e.g. fragment iv: on celestial mechanics">
+                </div>
+                <div class="form-field">
+                  <label for="meta-source" class="field-label">manuscript source / codex reference (optional):</label>
+                  <input type="text" id="meta-source" class="input-type" placeholder="e.g. latin folio ms-108 // archival scan">
+                </div>
+                <div class="form-field">
+                  <label for="trans-tone" class="field-label">translation perspective:</label>
+                  <select id="trans-tone" class="select-type">
+                    <option value="scholarly">scholarly &amp; literal (preserve vocabulary &amp; syntax)</option>
+                    <option value="literary">literary &amp; philosophical (fluid, poetic resonance)</option>
+                    <option value="demystified">demystified &amp; direct (unfiltered plain english)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="btn-translate" class="btn-type btn-translate-action" type="button">
+                [ TRANSCRIBE &amp; TRANSLATE VIA LLM &rarr; ]
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Section 02: Translation Workbench Output -->
+      <section id="workbench-section" class="workbench-section" hidden>
+        <hr class="type-divider">
+        <div class="section-header-row">
+          <span class="section-label">[ 02 ] TRANSLATION WORKBENCH // OUTPUT</span>
+          <span id="workbench-status" class="workbench-status">ready</span>
+        </div>
+
+        <div id="workbench-loading" class="workbench-loading" hidden>
+          <div class="typewriter-pulse">
+            <span class="cursor-blink">&block;</span>
+            <span id="loading-message">deciphering paleography and transcribing manuscript text...</span>
+          </div>
+        </div>
+
+        <div id="workbench-result" class="workbench-result" hidden>
+          <article class="result-card">
+            <header class="result-header">
+              <div>
+                <span id="res-date" class="diary-date"></span>
+                <h2 id="res-title" class="result-title"></h2>
+              </div>
+              <span id="res-source" class="diary-source-tag"></span>
+            </header>
+
+            <p id="res-summary" class="diary-summary"></p>
+
+            <div class="transcription-comparison-grid">
+              <div class="comparison-column">
+                <div class="diary-block-wrap">
+                  <div class="block-header-bar">
+                    <span class="diary-block-label">&bull; original transcription:</span>
+                    <button id="btn-copy-orig" class="comm-copy-btn" type="button">[copy]</button>
+                  </div>
+                  <blockquote id="res-orig-text" class="diary-transcription"></blockquote>
+                </div>
+              </div>
+
+              <div class="comparison-column">
+                <div class="diary-block-wrap">
+                  <div class="block-header-bar">
+                    <span class="diary-block-label">&bull; english translation:</span>
+                    <button id="btn-copy-trans" class="comm-copy-btn" type="button">[copy]</button>
+                  </div>
+                  <blockquote id="res-trans-text" class="diary-translation"></blockquote>
+                </div>
+              </div>
+            </div>
+
+            <div id="res-notes-wrap" class="diary-notes">
+              <span class="diary-notes-label">&bull; marginalia &amp; field notes:</span>
+              <span id="res-notes-body"></span>
+            </div>
+
+            <div class="workbench-action-bar">
+              <button id="btn-save-to-gallery" class="btn-type highlight" type="button">
+                [ + SAVE TO ARCHIVE GALLERY ]
+              </button>
+              <button id="btn-copy-markdown" class="btn-type" type="button">
+                [ copy markdown ]
+              </button>
+              <button id="btn-print-view" class="btn-type" type="button">
+                [ print / pdf ]
+              </button>
+            </div>
+            <p id="save-feedback" class="save-feedback"></p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="type-divider">
+
+      <!-- Section 03: Translation Gallery & Saved Archives -->
+      <section id="gallery-section">
+        <div class="section-header-row">
+          <span class="section-label">[ 03 ] ARCHIVE GALLERY // TRANSLATION LOG</span>
+          <div class="gallery-controls-bar">
+            <input type="text" id="gallery-search" class="input-type-sm" placeholder="filter by keyword or language...">
+            <button id="btn-export-json" class="btn-type-sm" type="button" title="Export all entries to site-content.json format">
+              [ sync to site-content.json ]
+            </button>
+          </div>
+        </div>
+
+        <div id="gallery-feed" class="gallery-feed">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="sheet-footer">
+        <span>&copy; <span id="live-year"></span> fuckwhattheytoldyou.com &bull; an <a href="../" class="manifest-link">iamdustin.com</a> laboratory</span>
+        <span>system: autonomous translation ledger</span>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- Full-Screen Lightbox Modal for Scans -->
+  <div id="image-modal" class="street-modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="modal-caption">
+    <div class="street-modal-box">
+      <div class="modal-header">
+        <span id="modal-caption" class="modal-caption">manuscript plate inspection</span>
+        <button id="modal-close" class="btn-type" type="button" aria-label="close modal">[ close &times; ]</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="manuscript scan" class="modal-scan-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Export Modal for Syncing to site-content.json -->
+  <div id="export-modal" class="street-modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="street-modal-box">
+      <div class="modal-header">
+        <span class="modal-caption">[ EXPORT TO DATA/SITE-CONTENT.JSON ]</span>
+        <button id="export-modal-close" class="btn-type" type="button">[ close &times; ]</button>
+      </div>
+      <div class="modal-body export-body">
+        <p class="export-instructions">
+          copy this json block and paste it directly into your <code>data/site-content.json</code> file under the <code>"diary"</code> key to publish these translations to <code>iamdustin.com</code>:
+        </p>
+        <textarea id="export-textarea" class="export-textarea" readonly></textarea>
+        <div class="export-actions">
+          <button id="btn-copy-export-json" class="btn-type highlight" type="button">[ copy json to clipboard ]</button>
+          <button id="btn-download-export-json" class="btn-type" type="button">[ download site-content.json ]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
