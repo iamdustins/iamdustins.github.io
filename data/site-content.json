@@ -12,8 +12,8 @@
     { "id": "plants-fb",        "title": "the magic walnut plant shoppe",  "tag": "facebook",  "url": "https://www.facebook.com/themagicwalnutplantshoppe",         "status": "live" },
     { "id": "fwtt",             "title": "fuck what they told you",        "tag": "translation lab", "url": "fwtt/",                                         "status": "live" },
     { "id": "braingarden",      "title": "the brain garden",               "tag": "piano",     "url": "https://braingarden.iamdustin.com",                         "status": "soon" },
-    { "id": "drip",             "title": "ai drip",                        "tag": "suno tool", "url": "",                                                          "status": "soon" },
-    { "id": "pitchaxis",        "title": "pitch axis",                     "tag": "theory",    "url": "",                                                          "status": "soon" }
+    { "id": "drip",             "title": "ai drip",                        "tag": "suno tool", "url": "https://github.com/iamdustins/drip-checker",            "status": "live" },
+    { "id": "pitchaxis",        "title": "pitch axis",                     "tag": "theory",    "url": "https://github.com/iamdustins/the-pitch-axis",           "status": "live" }
   ],
   "diary": [
     {
